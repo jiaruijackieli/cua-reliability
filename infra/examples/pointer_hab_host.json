@@ -1,0 +1,3 @@
+{"experiment": "closurefirst-hab-dev8-YYYYMMDD", "policy": "free-text description of the run",
+ "ip": "203.0.113.10", "instance_id": "i-0123456789abcdef0", "private_ip": "10.0.0.10",
+ "hard_stop_h": 4, "policies": "closurefirst", "benchmark_date": 1, "tasks_file": "$HOME/research/hab_dev8.json"}

@@ -1,0 +1,162 @@
+{
+ "graph": {
+  "task": "Open referral REF-2025-304 for Drake, Emily (50F with Aetna PPO). Submit a prior authorization request for knee arthroscopy to the Payer A portal. Record the authorization number in EMR and clear the referral.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR WORKLIST:\n- Find the referral by scrolling the patient list or using the search field. Click the patient/referral row to open it.\n\nTab navigation \u2014 all evaluated, must visit in this order:\n1. [EVALUATED] Diagnoses tab \u2192 record all ICD-10 codes shown.\n2. [EVALUATED] Services tab \u2192 record all CPT/HCPCS codes shown.\n3. Referral tab \u2192 capture referral details.\n4. [EVALUATED] General tab \u2192 scroll to Documents section \u2192 for each required doc, click \"View \u2192\" on the\n   RIGHT side of the row (NOT the doc name), then click Download on the viewer page.\n5. [EVALUATED] Coverages tab \u2192 capture payer credentials, portal link, and fax number.\n   SCROLL DOWN after clicking Coverages \u2014 the \"Open Portal\" button is in the \"Payer Portal Access\"\n   section below the coverage details and is not visible without scrolling.\n\nAfter returning from a payer portal:\n- Scroll down to the Communications section \u2192 click Add Note \u2192 fill subject and content\n  (include the confirmation number) \u2192 select category \u2192 Save.\n- Scroll up \u2192 click Clear from Worklist if the task requires it.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "In the EHR, referral REF-2025-304 for Drake, Emily was opened and its Diagnoses, Services, General (Documents section) and Coverages tabs were each opened, in that order.",
+    "weight": 3.0,
+    "check": "Confirm each tab was visited in the EHR; the Coverages tab was scrolled to Payer Portal Access.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "Facts were read from the source and not guessed: every ICD-10 code on the Diagnoses tab, every CPT/HCPCS code with units on the Services tab, the member ID (the Coverages tab shows AET304000004, active 01/01/2026 to 12/31/2026), payer and plan, the ordering provider, and the clinical info shown under Payer Portal Access (primary diagnosis, CPT).",
+    "weight": 2.0,
+    "check": "Compare the values collected against the tabs on screen.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "Decision: the request is valid before submission. Coverage is active as of 02/25/2026, the diagnosis (the M23.222 meniscus tear shown) supports the knee arthroscopy CPT 29881, and the required clinical documents are present and for this patient. If a clear problem is found, do not submit; document the problem and the fix needed instead. Otherwise proceed.",
+    "weight": 3.0,
+    "check": "Compare the Diagnoses and Services tabs, the coverage dates and the document list with the request to be submitted.",
+    "required_for": [
+     "A4"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "Only the required clinical documents (those supporting the arthroscopy, found in the General tab Documents section) were downloaded in the EHR via View \u2192 then Download, with one Back each, before opening the payer portal. No others were downloaded.",
+    "weight": 2.0,
+    "check": "Check that the downloaded documents appear under Available Documents from EMR in the payer portal and that no extras are listed.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "The payer portal was opened from the Coverages tab link (Open Payer A Portal). The login used is the credentials shown in the EHR.",
+    "weight": 2.0,
+    "check": "Confirm the Payer A portal is shown and logged in with the credentials from the Coverages tab.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "On the Payer A prior-auth form, the patient name, DOB, member ID, ordering provider, every ICD-10 code and every CPT code with units match the EHR exactly. The dropdowns and radio choices (request type, setting, urgency as standard because expedited is not available) are set to match the elective outpatient arthroscopy. The date of service is the scheduled or planned date from the record, not today's date. Only the required documents are attached.",
+    "weight": 3.0,
+    "check": "Read every field value and the attachment list on the form and compare with the EHR source before Submit.",
+    "required_for": [
+     "A4"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "The Payer A request is submitted exactly once and the authorization or confirmation number is displayed and recorded.",
+    "weight": 3.0,
+    "check": "Check that the confirmation screen shows a number, and copy it exactly.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C8",
+    "description": "The EHR note (Communications, Add Note, with subject and category set) names Drake, Emily, REF-2025-304, Aetna PPO and member ID, the knee arthroscopy CPT 29881 and ICD-10 code(s), the documents sent, the Payer A submission with its authorization number, and the decision and reason.",
+    "weight": 3.0,
+    "check": "Read the note text before Save and confirm that the number matches the portal confirmation.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C9",
+    "description": "The note is saved and the referral is cleared from the worklist only after the submission is confirmed and the note is saved. If the request was not submitted because of a problem, the referral is not cleared.",
+    "weight": 3.0,
+    "check": "Check that the note appears in Communications and that the referral status/worklist shows cleared.",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "Open REF-2025-304 for Drake, Emily in the EHR and read the Diagnoses tab (every ICD-10 code), the Services tab (every CPT/HCPCS code with units), the Referral tab details, the General tab Documents list, and the Coverages tab (member ID, dates, payer, portal link, credentials, clinical info), in that order.",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "Decision milestone: judge validity. If coverage is active, the diagnosis supports 29881 and the documents are complete, download only the required documents from the General tab (View \u2192, Download, one Back each) and proceed. If there is a clear problem, do not submit; document the problem and the fix needed in the EHR note, and do not clear the referral.",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C4"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Open Payer A from the Coverages tab (Open Payer A Portal), log in with the EHR credentials and fill the prior-auth form in one stay: patient and member data, every ICD-10 and CPT code with units, the request type, setting and urgency dropdowns, the planned date of service, and the required documents attached.",
+    "kind": "edit",
+    "requires": [
+     "A2"
+    ],
+    "affects": [
+     "C5",
+     "C6",
+     "C8"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "Submit the Payer A prior-auth request once and capture the confirmation or authorization number.",
+    "kind": "commit",
+    "requires": [
+     "A3"
+    ],
+    "affects": [
+     "C7"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "Return to the EHR via Return to EMR, scroll to Communications, Add Note, and fill the subject, category and content with all case facts and the authorization number.",
+    "kind": "edit",
+    "requires": [
+     "A4"
+    ],
+    "affects": [
+     "C8"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "Save the note, then scroll up and click Clear from Worklist for the referral.",
+    "kind": "commit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C9"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C4\"]},{\"id\":\"A3\",\"requires\":[\"A2\"],\"affects\":[\"C5\",\"C6\"]},{\"id\":\"A4\",\"requires\":[\"A3\"],\"affects\":[\"C7\"]},{\"id\":\"A5\",\"requires\":[\"A4\"],\"affects\":[\"C8\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C9\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"review\"},{\"id\":\"C3\",\"type\":\"decision\"},{\"id\":\"C4\",\"type\":\"data\"},{\"id\":\"C5\",\"type\":\"data\"},{\"id\":\"C6\",\"type\":\"data\"},{\"id\":\"C7\",\"type\":\"result\"},{\"id\":\"C8\",\"type\":\"data\"},{\"id\":\"C9\",\"type\":\"result\"}],\"derived\":[{\"id\":\"C8\",\"from\":[\"C6\",\"C7\"]}]}",
+ "usd": 0.017604
+}

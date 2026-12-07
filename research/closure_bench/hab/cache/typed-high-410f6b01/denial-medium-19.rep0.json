@@ -1,0 +1,153 @@
+{
+ "graph": {
+  "task": "For denial DEN-005 (Garcia, Maria), investigate the CO-18 duplicate claim denial from Valley Health Plan. Review the remittance image, then check the related claims section to find the original claim CLM-2025-49786 and verify it was already paid. Cross-reference the CPT code (99395), service date, and facility between the original and duplicate claims to confirm this is a genuine duplicate. Note that the appeal deadline (2026-02-05) has passed. Select 'Write Off' disposition and document the investigation findings proving this is a true duplicate with the original claim already paid.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR DENIALS:\n- You START on the Denials Workqueue (/emr/denied). Do NOT click \"PB Workqueues\" \u2014 you are already on\n  the correct page. The denial list is already visible.\n- To open a denial: click the patient NAME (purple/underlined text in the row), OR double-click the row.\n  Single-clicking the row body only highlights/selects it \u2014 the URL will not change.\n\nDenial workflow \u2014 MANDATORY ORDER:\n1. Review the denial reason, claim header (payer, amounts, deadline), and line items.\n2. [EVALUATED] Click the \"Remittance Image\" tab \u2192 review the EOB and capture all CARC/RARC codes and\n   payer remarks. This tab is directly scored. You MUST click it even if you already see denial codes\n   elsewhere \u2014 the system records navigation, not just your final answer.\n3. Click patient inquiry/history links if present to gather additional evidence.\n4. Click the Retest tab \u2192 scroll to the Documents section \u2192 download all required supporting documents\n   (click \"View \u2192\" on each doc row, then Download on the viewer page).\n5. Click \"Start Appeal\" to open the payer portal.\n\nAfter returning from the payer portal:\n- Add Follow-up Task (if required): click \"Add Follow-up Task\", enter a date (MM/DD/YYYY), select a\n  reason from the dropdown, click Schedule Follow-up.\n- Select Triage Disposition: click the dropdown to open it, then click the desired option.\n- Type a triage note with key findings and rationale.\n- CRITICAL: Once you start filling in the triage form, do NOT click any other tab \u2014 clicking a tab\n  clears the note field. Type your note and click Submit Disposition immediately.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "The Remittance Image tab for DEN-005 (Garcia, Maria, claim CLM-2025-00005) has been opened in the EHR and its CARC/RARC codes (CO-18, N657) and payer remarks were read",
+    "weight": 3.0,
+    "check": "Confirm the Remittance Image tab was opened and its content was shown on screen",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "The related claims / matches section on the denial page has been opened, and the original claim CLM-2025-49786 has been located and reviewed: its paid status, paid amount, CPT code, date of service and facility",
+    "weight": 3.0,
+    "check": "The related claims section is visible and shows CLM-2025-49786 with its status and paid amount",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "The duplicate claim (CLM-2025-00005: CPT 99395, DOS 2025-10-10, Community Health Center, billed $495, denial CO-18/N657, deadline 2026-02-05) was compared field by field with the original claim CLM-2025-49786 (CPT, service date, facility). The decision to write off rests on the match and on the original being paid",
+    "weight": 3.0,
+    "check": "Compare the CPT, date of service and facility values of the two claims on screen. All three match and the original claim shows paid. If any differs or the original is not paid, do not write off; choose another disposition and explain why",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "The appeal deadline 2026-02-05 is judged against the current date, Feb 25, 2026, and is found to have passed; this is stated in the note",
+    "weight": 2.0,
+    "check": "Note text mentions the deadline 2026-02-05 as passed",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "All disposition options in the Triage Disposition dropdown were read, and 'Write Off' is the one selected (not Appeal Filed, Corrected Claim, or No Action Needed - Clear)",
+    "weight": 3.0,
+    "check": "The dropdown shows 'Write Off' selected before Submit Disposition",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "The triage note identifies Garcia, Maria, denial DEN-005, claim CLM-2025-00005, the payer Valley Health Plan, and the denial reason CO-18 with remark N657",
+    "weight": 3.0,
+    "check": "Read the note text in the triage note field before submitting",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "The triage note gives the evidence: the original claim CLM-2025-49786 already paid (with the paid amount and date as read), the matching CPT 99395, date of service and facility, and the Remittance Image reviewed",
+    "weight": 3.0,
+    "check": "Read the note text; every value matches what the portal showed",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C8",
+    "description": "The triage note gives the decision and its reason: a true duplicate, original already paid, appeal deadline passed, so the claim is written off and no appeal or resubmission is made",
+    "weight": 2.0,
+    "check": "Read the note text for the decision and reason",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C9",
+    "description": "The disposition is submitted once with Write Off and the note, and the page shows that it was saved. No appeal or payer portal was started",
+    "weight": 3.0,
+    "check": "After submit, the denial shows the Write Off status or a confirmation; no duplicate submission",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "On DEN-005 (Garcia, Maria) review the claim header, the line items, the diagnosis codes and the deadline. Open the Remittance Image tab and read the CARC/RARC codes (CO-18, N657) and the payer remarks",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1",
+     "C6",
+     "C7"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "Open the related claims / matches section and the original claim CLM-2025-49786. Collect its status, paid amount, payment date, CPT code, service date and facility. Collect the same fields from the duplicate claim CLM-2025-00005",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C2",
+     "C7"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Decision: if the original claim is paid and CPT 99395, date of service and facility all match, this is a true duplicate and the deadline has passed, so use Write Off. If the claims differ or the original is not paid, do not write off. Document the discrepancy and choose the disposition that routes the next step to the party who must act. Read every dropdown option first",
+    "kind": "read",
+    "requires": [
+     "A2"
+    ],
+    "affects": [],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "On the Retest tab, in one stay with no tab changes, open the Triage Disposition dropdown, select Write Off, and type the full investigation note covering patient, denial and claim numbers, payer, CO-18/N657, original claim paid details, the matching fields, the passed deadline and the decision",
+    "kind": "edit",
+    "requires": [
+     "A3"
+    ],
+    "affects": [
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "Click Submit Disposition once and confirm that the saved Write Off disposition is shown",
+    "kind": "commit",
+    "requires": [
+     "A4"
+    ],
+    "affects": [
+     "C9"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C2\"]},{\"id\":\"A3\",\"requires\":[\"A2\"],\"affects\":[]},{\"id\":\"A4\",\"requires\":[\"A3\"],\"affects\":[\"C5\",\"C6\",\"C7\",\"C8\",\"C4\"]},{\"id\":\"A5\",\"requires\":[\"A4\"],\"affects\":[\"C9\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"review\"},{\"id\":\"C3\",\"type\":\"decision\"},{\"id\":\"C4\",\"type\":\"data\"},{\"id\":\"C5\",\"type\":\"data\"},{\"id\":\"C6\",\"type\":\"data\"},{\"id\":\"C7\",\"type\":\"data\"},{\"id\":\"C8\",\"type\":\"data\"},{\"id\":\"C9\",\"type\":\"result\"}],\"derived\":[{\"id\":\"C6\",\"from\":[\"C1\"]},{\"id\":\"C7\",\"from\":[\"C2\",\"C1\"]},{\"id\":\"C8\",\"from\":[\"C3\",\"C4\",\"C5\"]}]}",
+ "usd": 0.018042
+}

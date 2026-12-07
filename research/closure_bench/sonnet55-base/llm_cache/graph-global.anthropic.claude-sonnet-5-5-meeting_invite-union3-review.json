@@ -1,0 +1,175 @@
+{
+ "task": "Schedule a 30-minute 'Design Review' meeting with Carol and Dan next Tuesday at 2pm, attach the agenda document, set a 10-minute reminder and send the invite.",
+ "constraints": [
+  {
+   "id": "C1",
+   "description": "Event is Tuesday 2:00-2:30pm",
+   "weight": 3,
+   "check": "",
+   "required_for": [
+    "A10"
+   ]
+  },
+  {
+   "id": "C2",
+   "description": "Attendees are exactly Carol and Dan",
+   "weight": 3,
+   "check": "",
+   "required_for": [
+    "A10"
+   ]
+  },
+  {
+   "id": "C3",
+   "description": "Title is 'Design Review'",
+   "weight": 1,
+   "check": "",
+   "required_for": [
+    "A10"
+   ]
+  },
+  {
+   "id": "C4",
+   "description": "Agenda document attached",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A10"
+   ]
+  },
+  {
+   "id": "C5",
+   "description": "Reminder set to 10 minutes",
+   "weight": 1,
+   "check": "",
+   "required_for": [
+    "A10"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "A1",
+   "description": "Open the calendar",
+   "kind": "navigate",
+   "requires": [],
+   "affects": [],
+   "verifies": null
+  },
+  {
+   "id": "A2",
+   "description": "Create a new event on next Tuesday",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A3",
+   "description": "Add Carol as attendee",
+   "kind": "edit",
+   "requires": [
+    "A2"
+   ],
+   "affects": [
+    "C2"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A4",
+   "description": "Set the title to 'Design Review'",
+   "kind": "edit",
+   "requires": [
+    "A2"
+   ],
+   "affects": [
+    "C3"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A5",
+   "description": "Set the time to 2:00-2:30pm",
+   "kind": "edit",
+   "requires": [
+    "A2"
+   ],
+   "affects": [
+    "C1"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A6",
+   "description": "Add Dan as attendee",
+   "kind": "edit",
+   "requires": [
+    "A2"
+   ],
+   "affects": [
+    "C2"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A7",
+   "description": "Attach the agenda document",
+   "kind": "edit",
+   "requires": [
+    "A2"
+   ],
+   "affects": [
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A8",
+   "description": "Check attendee availability and adjust the slot if needed",
+   "kind": "edit",
+   "requires": [
+    "A3",
+    "A5",
+    "A6"
+   ],
+   "affects": [
+    "C1",
+    "C2"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A9",
+   "description": "Set a 10-minute reminder",
+   "kind": "edit",
+   "requires": [
+    "A2"
+   ],
+   "affects": [
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A10",
+   "description": "Send the invite",
+   "kind": "commit",
+   "requires": [
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9"
+   ],
+   "affects": [],
+   "verifies": null
+  }
+ ]
+}

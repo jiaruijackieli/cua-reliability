@@ -1,0 +1,135 @@
+{
+ "graph": {
+  "task": "Open Lee, Michael (55M with Cigna PPO). Process the DME order for a BiPAP machine. Review all documents carefully before proceeding. Determine the appropriate action based on the documentation status and document your findings in a progress note.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR DME ORDERS:\n- You START on the DME Orders page (/emr/dme). Find the patient in the list and click the patient name to open the referral.\n\nTab navigation inside a DME referral:\n1. [EVALUATED] Orders tab \u2192 Active sub-tab (shown by default):\n   - Record the prescription details and DME supplier name + fax number.\n   - Click \"View \u2192\" on the Prescription row \u2192 Download on the viewer page \u2192 click \"< Back\" once.\n2. [EVALUATED] Chart Review tab \u2192 download required clinical documents:\n   - Click \"View \u2192\" on Face-to-Face Evaluation \u2192 Download \u2192 \"< Back\".\n   - Click \"View \u2192\" on History and Physical \u2192 Download \u2192 \"< Back\".\n   These are the only 3 required documents (all others are distractors):\n   1. Prescription (from Active sub-tab)  2. Face-to-Face Evaluation  3. History and Physical\n3. Notes tab \u2192 used after faxing to record confirmation (see below).\n\nDME Fax Portal workflow:\n1. From the Active sub-tab, click \"Open DME Fax Portal\".\n2. Click \"New Fax\".\n3. Enter Recipient Name (the DME supplier name from the Active sub-tab).\n4. Fax Number: copy EXACTLY as shown, including the \"1-\" prefix (e.g. 1-800-555-0198).\n   One wrong digit fails the task.\n5. Scroll to \"Available Documents from EMR\" \u2192 click \"+ Attach\" next to each of the 3 required docs.\n   Do NOT click \"Choose Files\" \u2014 that opens an OS dialog the agent cannot use.\n6. Verify all 3 docs show \"\u2715 Remove\" (= attached), then click Send.\n7. Click \"Return to EMR\" to go back to the referral.\n\nAfter returning from fax portal:\n- Click the Notes tab \u2192 fill Subject and Content (include the fax confirmation number) \u2192 click Sign.\n- Click \"Clear from Worklist\" (top right) if the task requires it.\n\nIf a required doc is missing from \"Available Documents from EMR\":\n- It was not downloaded. Return to EMR, download the missing doc, then re-open the fax portal.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "In the EHR, Lee, Michael's DME referral has been opened, with the Orders tab (Active sub-tab) and the Chart Review tab both opened. The prescription document, Face-to-Face Evaluation and History and Physical have each been viewed in the document viewer and reviewed for signature, draft status, dates and patient identity.",
+    "weight": 3.0,
+    "check": "The navigation record shows the Orders Active sub-tab, Chart Review tab and the three document viewers opened. Confirm on screen.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "The order details are recorded from the Orders tab: every code with its units (E0470, A7030, G47.31, E66.01, I10 as shown), the oxygen details, the DME supplier name and its fax number exactly as shown, and the physician certification text. They are compared with the Face-to-Face and H&P content (diagnosis support, face-to-face date 2026-02-10, signatures).",
+    "weight": 2.0,
+    "check": "Compare the values read against the Orders tab text and the documents. The note must repeat them.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "Decision: the prescription PDF is marked 'DRAFT \u2014 Pending Physician Signature', which is a clear documentation problem. Unless the other documents show a signed, final prescription, the order is NOT faxed to the DME supplier and is NOT cleared from the worklist. The deficiency (unsigned prescription, and any other problem found in the Face-to-Face or H&P) is documented together with the fix needed: obtain the physician signature on the prescription, then resend. If every document is complete, signed and current for this patient, proceed with the fax as the task directs.",
+    "weight": 3.0,
+    "check": "The decision matches the signature status shown on the documents. If it is not faxed, the DME Fax Portal shows no new sent fax for this patient and the referral is still on the worklist.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "Only if the documentation is complete and the fax is sent: exactly 3 documents are attached (Prescription, Face-to-Face Evaluation, History and Physical), the recipient is the supplier name from the Active sub-tab, the fax number is copied exactly including the '1-' prefix, and the fax is sent once with a confirmation number shown. If the documentation is deficient, no fax is sent.",
+    "weight": 3.0,
+    "check": "Read the recipient, fax number and attachment list in the fax form before Send. After sending, the confirmation is displayed.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "The progress note in the Notes tab of Lee, Michael's referral names the patient (55M, Cigna PPO, MRN 20250214) and the BiPAP DME order. It lists the codes (E0470, A7030, G47.31, E66.01, I10), the supplier, and each document reviewed with its status (prescription DRAFT pending physician signature, Face-to-Face and H&P status).",
+    "weight": 3.0,
+    "check": "Read the Subject and Content fields before signing and compare them with the facts read.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "The note states the decision and its reason (fax held because the prescription is an unsigned draft, with the physician signature required before resubmission; or the fax was sent) and what was sent and to whom, with the fax confirmation number if sent. The note is signed once and appears in the Notes list.",
+    "weight": 3.0,
+    "check": "After signing, the note appears in the Notes list with the correct content.",
+    "required_for": [
+     "A6"
+    ]
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "Open Lee, Michael's DME referral, then read the Orders tab Active sub-tab: all codes with units, oxygen details, certification text, the DME supplier name and fax number, and the prescription's status and date. Open the prescription with View.",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "Open the Chart Review tab and view the Face-to-Face Evaluation and History and Physical documents. Collect their dates, signatures, diagnoses, patient identity and any problem, and check them against the order.",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Decision milestone. If the prescription is an unsigned draft or any required document is unsigned, outdated, for another patient or unsupportive of the diagnosis, do not fax or clear: go to the note. If everything is complete and signed, download the 3 required documents (Prescription, Face-to-Face, H&P; View, Download, one Back each) and continue to the fax.",
+    "kind": "read",
+    "requires": [
+     "A1",
+     "A2"
+    ],
+    "affects": [],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "Only if the documentation is complete: open the DME Fax Portal from the Active sub-tab, create a New Fax with the supplier name and exact fax number, attach only the 3 required documents, and verify them. Then Send once and record the confirmation number. Return to EMR.",
+    "kind": "edit",
+    "requires": [
+     "A3"
+    ],
+    "affects": [
+     "C4"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "In the referral's Notes tab, a progress note is filled in with the Subject and Content covering the patient, order, codes, documents reviewed and their status, the decision with its reason, the fix needed or the fax confirmation.",
+    "kind": "edit",
+    "requires": [
+     "A3"
+    ],
+    "affects": [
+     "C5",
+     "C6"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "The note is signed and appears in the Notes list. The order is not cleared from the worklist if the documentation is deficient.",
+    "kind": "commit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C6"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C1\"]},{\"id\":\"A3\",\"requires\":[\"A1\",\"A2\"],\"affects\":[]},{\"id\":\"A4\",\"requires\":[\"A3\"],\"affects\":[\"C4\"]},{\"id\":\"A5\",\"requires\":[\"A3\"],\"affects\":[\"C5\",\"C6\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C6\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"review\"},{\"id\":\"C3\",\"type\":\"decision\"},{\"id\":\"C4\",\"type\":\"result\"},{\"id\":\"C5\",\"type\":\"data\"},{\"id\":\"C6\",\"type\":\"data\"}],\"derived\":[{\"id\":\"C5\",\"from\":[\"C2\"]}]}",
+ "usd": 0.017883
+}

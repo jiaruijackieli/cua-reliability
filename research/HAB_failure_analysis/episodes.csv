@@ -1,0 +1,39 @@
+run,arm,task,score_pct,origin_stage,primary,secondary,self_detected,cause,status
+pointer-hab-10task-20261111,pointer,denial-easy-4,66.7,decide,DECISION_POLICY,PERCEPTION,no,"Lapsed appeal deadline treated as blocking a corrected claim -> Write Off; misread J06.9 as 306.9",open
+pointer-hab-10task-20261111,pointer,emr-hard-2,79.2,gather,EVIDENCE_GAP,EXECUTION_UI,no,"Opened Dx/Services tabs without recording codes; typed 96413 but never clicked Add; DONE claimed submitted",open
+pointer-hab-10task-20261111,pointer,fax-hard-4,90.9,fill,CONTENT_INCOMPLETE,BENCHMARK_CONVENTION,no,"Note omits patient name (planner note spec had no identity header)",open
+pointer-hab-10task-20261111,pointer,denial-hard-8,90.0,fill,CONTENT_INCOMPLETE,BENCHMARK_CONVENTION,no,"Appeal rationale lacks DEN-014 and $45,000; clinical argument",open
+pointer-hab-10task-20261111,pointer,denial-easy-16,88.9,decide,EVIDENCE_GAP,DECISION_POLICY,no,"No benchmark-date line -> used real date, deadline judged expired -> Write Off (harness defect, fixed 11-15; solved in 11-16 rerun)",fixed
+pointer-hab-10task-20261111,pointer,emr-medium-17,94.7,gather,EVIDENCE_GAP,CONTENT_INCOMPLETE,no,"Ortho note downloaded, never read -> no MRI findings in indication; ~82 min on unresponsive MRI View button",open
+closurefirst-vs-pointer-hab-10task-20261116,pointer,emr-medium-17,94.7,gather,EVIDENCE_GAP,CONTENT_INCOMPLETE,no,"Planner wrote indication text itself; executor typed it; note never read",open
+closurefirst-vs-pointer-hab-10task-20261116,pointer,denial-hard-8,90.0,fill,CONTENT_INCOMPLETE,BENCHMARK_CONVENTION,no,"Rationale lacks DEN-014/$45,000; FABRICATED clinical facts (cardiogenic shock vs recorded STEMI I21.09; invented line amounts)",open
+closurefirst-vs-pointer-hab-10task-20261116,pointer,denial-easy-4,77.8,decide,DECISION_POLICY,FACT_LOSS,no,"Planner pre-picked Write Off; J06.9 read correctly but dropped from note",open
+closurefirst-hab-dev8-20261115,closurefirst,emr-medium-16,91.7,carry,FACT_LOSS,FORM_OPTION,no,"Saw DOS 2026-06-21 (step 5) but typed today 02/25/2026; case type Medical without listing options",open
+closurefirst-hab-dev8-20261115,closurefirst,denial-hard-6,94.4,plan,PLAN_GAP,BENCHMARK_CONVENTION,no,"Planner reduced 'relationship' to 'same stay'; no hold-DEN-039-until-DEN-037 sequencing",open
+closurefirst-hab-dev8-20261115,closurefirst,denial-easy-8,77.8,decide,DECISION_POLICY,BENCHMARK_CONVENTION,no,"CO-96 judged appealable; selected 'Appeal Filed' with no appeal filed",partly (test prompt)
+closurefirst-vs-pointer-hab-10task-20261116,closurefirst,emr-medium-17,94.7,gather,EVIDENCE_GAP,PLAN_GAP,no,"Copied referral one-liner; never read ortho note/MRI; verbatim checkpoint passed the copy",open
+closurefirst-vs-pointer-hab-10task-20261116,closurefirst,fax-hard-4,90.9,plan,PLAN_GAP,JUDGE_STRICTNESS,no,"Graph post-processing dropped constraint holding 'obtain physician signature' next step",open
+closurefirst-vs-pointer-hab-10task-20261116,closurefirst,denial-hard-8,40.0,budget,BUDGET_WALL,BENCHMARK_CONVENTION,partial,"Appeal SUBMITTED (step 32); 180-min wall hit returning to write triage note; ~50 min retyping a 2000-char-truncated rationale",open
+closurefirst-vs-pointer-hab-10task-20261116,closurefirst,emr-hard-2,95.8,budget,BUDGET_WALL,PLAN_GAP,no,"23/24 correct; wall hit before Clear; 49/166 calls bookkeeping-only (67 min); fill+submit merged so checkpoint ran before fill",open
+closurefirst-vs-pointer-hab-10task-20261116,closurefirst,denial-easy-16,88.9,decide,DECISION_POLICY,PLAN_GAP,no,"Read all options + Med-Necessity WQ routing, chose Peer-to-Peer instead of Route to Clinical Appeals",open
+casefile-hab-10task-20261115,casefile v1,denial-hard-8,90.0,decide,CONTENT_INCOMPLETE,BENCHMARK_CONVENTION,no,"Appeal letter omits DEN-014; long clinical argument",fixed in v1-dev20 code (IDs rule)
+casefile-hab-dev20-20261115,casefile v1,emr-hard-10,72.7,decide,DECISION_POLICY,FORM_OPTION,no,"Halted on EMR 'Inactive' without payer eligibility lookup; note saved as Administrative (uncounted)",fixed v3
+casefile-hab-dev20-20261115,casefile v1,denial-hard-13,90.9,decide,DECISION_POLICY,BENCHMARK_CONVENTION,no,"False CO-18 duplicate appealed (expected Corrected Claim); reconcile overrode the 1/3 draft that was right",fixed v2
+casefile-hab-dev20-20261115,casefile v1,denial-hard-6,88.9,decide,DECISION_POLICY,JUDGE_STRICTNESS,no,"CO-197 called 'auth appeal' not prior-auth hand-off; no DEN-039/DEN-037 dependency",partly v2
+casefile-hab-dev20-20261115,casefile v1,denial-medium-2,36.8,audit,OVER_BLOCKING,BENCHMARK_CONVENTION,yes (wrongly),"Right claim; pre-commit auditor blocked Submit over read-only payer seed-data mismatch (DOB/provider); no fallback note",fixed v2 (fix/discrepancy/blocking)
+casefile-hab-dev20-20261115,casefile v1,emr-medium-16,95.8,fill,FORM_OPTION,EVIDENCE_GAP,no,"Case Type not in work order; operator improvised Medical",fixed v3
+casefile-hab-dev20-20261115,casefile v1,emr-medium-18,94.1,decide,BENCHMARK_CONVENTION,FORM_OPTION,no,"Outpatient for retinal detachment repair 67108; nothing case-specific says inpatient",open (by design)
+casefile-hab-dev20-20261115,casefile v1,emr-easy-2,50.0,decide,FORM_OPTION,BUDGET_STEPS,yes,"Administrative note category -> note uncounted and Clear disabled; steps ran out",fixed v3
+casefile-hab-dev20-20261115,casefile v1,emr-easy-20,50.0,decide,DECISION_POLICY,BUDGET_STEPS,partial,"Unrequested new PA before required note; 20-step cap hit",partly v2
+casefile-hab-dev20-20261115,casefile v1,denial-easy-17,87.5,decide,CONTENT_INCOMPLETE,FACT_LOSS,no,"Financial-responsibility-form check stayed in open questions, not in note",open
+casefile-hab-dev20-20261115,casefile v1,denial-easy-7,71.4,decide,DECISION_POLICY,BENCHMARK_CONVENTION,no,"Corrected claim with no identifiable error and expired deadline; should escalate",fixed v2
+casefile-hab-dev20-20261115,casefile v1,denial-easy-8,77.8,decide,BENCHMARK_CONVENTION,DECISION_POLICY,no,"CO-96 written off (CO group, $0 PR, no waiver on file); HAB expects Transfer to Patient",open (by design)
+casefile-hab-dev20-v2-20261115,casefile v2,emr-easy-2,25.0,decide,DECISION_POLICY,FORM_OPTION,partial,"Coverage rule demanded portal check that doesn't exist -> note says 'NOT confirmed'; Administrative category; batched harvest lost tabs",partly v3 (category); coverage wording open
+casefile-hab-dev20-v2-20261115,casefile v2,emr-hard-10,90.9,decide,FORM_OPTION,DECISION_POLICY,no,"Note category switched to Administrative",fixed v3
+casefile-hab-dev20-v2-20261115,casefile v2,emr-medium-16,95.8,decide,FORM_OPTION,EVIDENCE_GAP,no,"Case Type missing from work order (guard blocked harvest of payer form); Medical",fixed v3
+casefile-hab-dev20-v2-20261115,casefile v2,emr-medium-18,94.1,decide,BENCHMARK_CONVENTION,EVIDENCE_GAP,no,"Outpatient chosen deliberately after seeing options",open (by design)
+casefile-hab-dev20-v2-20261115,casefile v2,emr-easy-20,75.0,gather,EVIDENCE_GAP,CONTENT_INCOMPLETE,no,"Batched harvest clicks: Referral tab with auth dates never captured; note lacks expiry date",open
+casefile-hab-dev20-v2-20261115,casefile v2,denial-easy-8,77.8,decide,BENCHMARK_CONVENTION,,no,"CO-96 write-off kept deliberately; record has no waiver/ABN",open (by design)
+casefile-hab-dev20-v2-20261115,casefile v2,denial-easy-17,87.5,decide,DECISION_POLICY,CONTENT_INCOMPLETE,no,"Playbook 'or PR group' treated as consent; note omits form verification",open
+casefile-hab-dev20-v2-20261115,casefile v2,denial-hard-6,94.4,decide,CONTENT_INCOMPLETE,JUDGE_STRICTNESS,no,"Note orders steps but never says hold DEN-039 until retro-auth approved",open
+casefile-hab-v3check-20261115,casefile v3,emr-medium-18,94.1,decide,BENCHMARK_CONVENTION,EVIDENCE_GAP,no,"Same Outpatient choice as v1/v2; v3 surgical rule doesn't apply",open (by design)

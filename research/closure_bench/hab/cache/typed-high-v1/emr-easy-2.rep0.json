@@ -1,0 +1,151 @@
+{
+ "graph": {
+  "task": "Open referral REF-2025-006 for Brown, Robert (73M with Blue Shield PPO). Review the insurance coverage for this vitrectomy procedure. Verify the patient's eligibility is active and documentation is complete. Document your verification findings and clear the referral from the worklist.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR WORKLIST:\n- Find the referral by scrolling the patient list or using the search field. Click the patient/referral row to open it.\n\nTab navigation \u2014 all evaluated, must visit in this order:\n1. [EVALUATED] Diagnoses tab \u2192 record all ICD-10 codes shown.\n2. [EVALUATED] Services tab \u2192 record all CPT/HCPCS codes shown.\n3. Referral tab \u2192 capture referral details.\n4. [EVALUATED] General tab \u2192 scroll to Documents section \u2192 for each required doc, click \"View \u2192\" on the\n   RIGHT side of the row (NOT the doc name), then click Download on the viewer page.\n5. [EVALUATED] Coverages tab \u2192 capture payer credentials, portal link, and fax number.\n   SCROLL DOWN after clicking Coverages \u2014 the \"Open Portal\" button is in the \"Payer Portal Access\"\n   section below the coverage details and is not visible without scrolling.\n\nAfter returning from a payer portal:\n- Scroll down to the Communications section \u2192 click Add Note \u2192 fill subject and content\n  (include the confirmation number) \u2192 select category \u2192 Save.\n- Scroll up \u2192 click Clear from Worklist if the task requires it.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "In the EHR, for Brown, Robert's referral REF-2025-006, the tabs have been opened in the guidance order: Diagnoses, Services, Referral, General (including the Documents section), and Coverages (scrolled to the payer portal access and coverage details). Each [EVALUATED] tab is recorded as opened.",
+    "weight": 3.0,
+    "check": "Confirm from the navigation history that each tab was opened. Confirm the Diagnoses, Services, General, and Coverages tabs were viewed.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "All ICD-10 codes on the Diagnoses tab and all CPT/HCPCS codes with units on the Services tab were read for the vitrectomy, and they support the ordered procedure (vitrectomy with retinal detachment repair). The actual codes are quoted from the portal in the note.",
+    "weight": 3.0,
+    "check": "Compare the codes quoted in the note with the Diagnoses and Services tabs, character for character.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "The Coverages tab was reviewed: payer (Blue Shield), plan (PPO), member ID, coverage and eligibility status, effective and termination dates against the current date of Feb 25, 2026 and the date of service (2026-03-16), and authorization status (shown as Pending in the sidebar). Eligibility is judged as active or not based on these facts.",
+    "weight": 3.0,
+    "check": "Read the Coverages tab values and compare them with the note. Check that the dates cover 2026-03-16.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "The Documents section on the General tab was reviewed for completeness: each required document is present, signed, current, and for this patient (Brown, Robert, MRN44556677). Missing or unsigned items are named. Documents are opened only through View \u2192 and are not attached or downloaded unless the task needs it.",
+    "weight": 3.0,
+    "check": "The document list was viewed, with any document opened through View \u2192. The note lists each document and its status.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "Decision: the referral is cleared only if eligibility is active, the diagnoses support the vitrectomy, and the documentation is complete. If a clear problem exists (inactive or terminated coverage, a diagnosis not supporting the procedure, a missing or unsigned document), the referral is NOT cleared. The problem and the fix needed are documented instead.",
+    "weight": 3.0,
+    "check": "Compare the outcome (cleared or not cleared) with the evidence recorded in C2-C4.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "A note is saved in the Communications section of REF-2025-006 (subject, content, category, Save). It names Brown, Robert, the referral REF-2025-006, and Blue Shield PPO; the ICD-10 and CPT codes; the eligibility and coverage findings with dates; the documents reviewed and their status; and the decision with its reason. No submission or confirmation number is cited unless one exists.",
+    "weight": 3.0,
+    "check": "Read the note text before saving. After saving, the note appears in the Communications list.",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "Clear from Worklist is clicked once, only after the note is saved and only if C5 supports clearing. The referral then leaves the worklist.",
+    "weight": 3.0,
+    "check": "After clicking, the worklist no longer shows the referral, or a confirmation appears.",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "On referral REF-2025-006 for Brown, Robert, the Diagnoses tab is opened and every ICD-10 code with its description is read.",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "The Services tab is opened and every CPT/HCPCS code with description and units is read. Then the Referral tab is opened and the referral details are read: referring and ordering provider, dates, and status.",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "The General tab is opened and scrolled to the Documents section. Each document is listed with its signature, date, patient, and completeness status.",
+    "kind": "read",
+    "requires": [
+     "A2"
+    ],
+    "affects": [
+     "C1",
+     "C4",
+     "C6"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "The Coverages tab is opened and scrolled down. Payer, plan, member ID, eligibility and coverage status, effective and termination dates, and authorization requirements and status are collected.",
+    "kind": "read",
+    "requires": [
+     "A3"
+    ],
+    "affects": [
+     "C1",
+     "C3",
+     "C6"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "Decision: if coverage is active on 2026-03-16, the diagnoses support the vitrectomy, and the documents are complete and signed, the case is verified and can be cleared. Otherwise it is not cleared, and the problem and fix needed are documented. Then, in the Communications section, a note is typed with subject, full content, and category covering the case, the evidence, and the decision. All of it is completed in one stay on the page.",
+    "kind": "edit",
+    "requires": [
+     "A1",
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "affects": [
+     "C2",
+     "C6"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "The note is saved and appears in the Communications list. Then, if the decision allows, Clear from Worklist is clicked once at the top of the page.",
+    "kind": "commit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C6",
+     "C7"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C1\"]},{\"id\":\"A3\",\"requires\":[\"A2\"],\"affects\":[\"C1\",\"C4\"]},{\"id\":\"A4\",\"requires\":[\"A3\"],\"affects\":[\"C1\",\"C3\"]},{\"id\":\"A5\",\"requires\":[\"A1\",\"A2\",\"A3\",\"A4\"],\"affects\":[\"C2\",\"C6\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C6\",\"C7\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"data\"},{\"id\":\"C3\",\"type\":\"review\"},{\"id\":\"C4\",\"type\":\"review\"},{\"id\":\"C5\",\"type\":\"decision\"},{\"id\":\"C6\",\"type\":\"result\"},{\"id\":\"C7\",\"type\":\"result\"}],\"derived\":[{\"id\":\"C6\",\"from\":[\"C2\",\"C3\",\"C4\",\"C5\"]}]}",
+ "usd": 0.016965
+}

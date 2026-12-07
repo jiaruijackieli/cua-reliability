@@ -1,0 +1,210 @@
+{
+ "graph": {
+  "task": "Filter the denials workqueue to show only Aetna denials. Scan the filtered list to identify the highest-dollar CO-50 (medical necessity) denial. Open it, review its details and remittance image, and file an appeal on the Payer A portal with clinical documentation. Write a triage note documenting your investigation and the appeal filed.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR DENIALS:\n- You START on the Denials Workqueue (/emr/denied). Do NOT click \"PB Workqueues\" \u2014 you are already on\n  the correct page. The denial list is already visible.\n- To open a denial: click the patient NAME (purple/underlined text in the row), OR double-click the row.\n  Single-clicking the row body only highlights/selects it \u2014 the URL will not change.\n\nDenial workflow \u2014 MANDATORY ORDER:\n1. Review the denial reason, claim header (payer, amounts, deadline), and line items.\n2. [EVALUATED] Click the \"Remittance Image\" tab \u2192 review the EOB and capture all CARC/RARC codes and\n   payer remarks. This tab is directly scored. You MUST click it even if you already see denial codes\n   elsewhere \u2014 the system records navigation, not just your final answer.\n3. Click patient inquiry/history links if present to gather additional evidence.\n4. Click the Retest tab \u2192 scroll to the Documents section \u2192 download all required supporting documents\n   (click \"View \u2192\" on each doc row, then Download on the viewer page).\n5. Click \"Start Appeal\" to open the payer portal.\n\nAfter returning from the payer portal:\n- Add Follow-up Task (if required): click \"Add Follow-up Task\", enter a date (MM/DD/YYYY), select a\n  reason from the dropdown, click Schedule Follow-up.\n- Select Triage Disposition: click the dropdown to open it, then click the desired option.\n- Type a triage note with key findings and rationale.\n- CRITICAL: Once you start filling in the triage form, do NOT click any other tab \u2014 clicking a tab\n  clears the note field. Type your note and click Submit Disposition immediately.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "The EHR denials workqueue is filtered to payer Aetna only (payer dropdown shows Aetna), and the highest Paid Amount CO-50 row is picked by comparing all CO-50 rows in the filtered list (not by guessing from the unfiltered list or from CO-50 rows of other payers)",
+    "weight": 3.0,
+    "check": "Read the payer filter control and the visible rows; confirm the chosen denial has error code CO-50 and the largest dollar amount among the CO-50 rows shown",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "The selected denial (patient, claim/denial number, payer, amount, deadline) has been opened in the EHR and its header, denial reason and line items reviewed",
+    "weight": 2.0,
+    "check": "The denial detail page for the chosen patient is shown; read the claim header and line items",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "The denial's Remittance Image tab has been opened and its CARC/RARC codes and payer remarks read",
+    "weight": 3.0,
+    "check": "The Remittance Image tab was opened (EOB displayed)",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "The Retest tab's Documents section was opened and the required clinical documentation (e.g. clinical notes / medical necessity support) was downloaded via View then Download, with exactly one Back; no unneeded documents downloaded",
+    "weight": 3.0,
+    "check": "Documents appear under 'Available Documents from EMR' in the payer portal, and only the required ones",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "The appeal form on the Payer A portal, reached via Start Appeal, has patient/member ID, claim and denial number, denial code CO-50, billed/denied amount, and dates all matching the denial record exactly. Every form field the case can fill (appeal type, reason, etc.) is set, with an appeal reason that addresses medical necessity",
+    "weight": 3.0,
+    "check": "Read each form field value and compare with the denial header, line items and remittance image",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "The clinical documentation downloaded from the EHR is attached to the appeal and no other documents",
+    "weight": 3.0,
+    "check": "The attachment list on the form shows exactly the required documents",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "The appeal is submitted once on the Payer A portal and a confirmation/reference number is shown",
+    "weight": 3.0,
+    "check": "The confirmation page shows a number",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C8",
+    "description": "In the EHR the follow-up task (if available) and the triage disposition are set. Every disposition option was read first, and the one chosen reflects that the appeal was actually filed with the payer (payer is appealed), not an option for an action not done",
+    "weight": 2.0,
+    "check": "Read the selected disposition and the dropdown options on the triage form",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C9",
+    "description": "The triage note identifies the patient, the claim/denial number and Aetna as payer",
+    "weight": 3.0,
+    "check": "Read the note text before Submit Disposition",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C10",
+    "description": "The triage note records the evidence: CO-50 and any RARC codes and remarks from the remittance image, the denied amount, the fact that it was the highest-dollar Aetna CO-50 denial, and the documents reviewed and attached",
+    "weight": 3.0,
+    "check": "Read the note text before Submit Disposition and compare with the remittance image and the denial header",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C11",
+    "description": "The triage note states the decision (appeal for medical necessity and why), that the appeal was filed on Payer A portal, and the appeal confirmation number",
+    "weight": 3.0,
+    "check": "Read the note text; the confirmation number matches the portal's",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C12",
+    "description": "The triage disposition is submitted once and saved",
+    "weight": 2.0,
+    "check": "After Submit Disposition the denial shows as dispositioned or leaves the worklist",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "On the denials workqueue, set the payer filter to Aetna and read all of the filtered rows, then identify the CO-50 row with the highest paid/denied amount (patient, claim number, amount)",
+    "kind": "navigate",
+    "requires": [],
+    "affects": [
+     "C1",
+     "C10"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "Open that denial by clicking the patient name. Read the header (payer, amounts, deadline, denial reason) and line items; then open the Remittance Image tab and read the EOB: all CARC/RARC codes and payer remarks; open patient inquiry/history links if present",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C2",
+     "C3",
+     "C9",
+     "C10"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Decision check: confirm from the denial, the remittance and the clinical documents that an appeal is valid (CO-50 medical necessity, deadline not passed as of Feb 25, 2026, clinical documentation supports the service). If so, proceed with the appeal. If a clear problem is found (e.g. deadline passed, documentation missing or for another patient), do not file and instead document the problem and fix needed in the triage note with a suitable disposition",
+    "kind": "read",
+    "requires": [
+     "A2",
+     "A4"
+    ],
+    "affects": [],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "In the Retest tab's Documents section, download the required clinical documentation (View, Download, Back exactly once), and note each document's name and status",
+    "kind": "edit",
+    "requires": [
+     "A2"
+    ],
+    "affects": [
+     "C4",
+     "C10"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "Click Start Appeal to open the Payer A portal, and fill the appeal form with all details from the denial (member, claim, codes, amount, dates, appeal type and reason for medical necessity) and attach the downloaded clinical documentation, all in one stay",
+    "kind": "edit",
+    "requires": [
+     "A3",
+     "A4"
+    ],
+    "affects": [
+     "C5",
+     "C6",
+     "C10"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "Submit the appeal once on the Payer A portal and record the confirmation number; click Return to EMR",
+    "kind": "commit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C7"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A7",
+    "description": "Back on the EMR denial, add the follow-up task if required, read all triage disposition options and select the one that matches the filed appeal, type the full triage note (patient, claim, payer, codes and remarks, amount, documents, decision and reason, appeal confirmation number) without switching tabs, then click Submit Disposition",
+    "kind": "commit",
+    "requires": [
+     "A6"
+    ],
+    "affects": [
+     "C8",
+     "C9",
+     "C10",
+     "C11",
+     "C12"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C2\",\"C3\"]},{\"id\":\"A3\",\"requires\":[\"A2\",\"A4\"],\"affects\":[]},{\"id\":\"A4\",\"requires\":[\"A2\"],\"affects\":[\"C4\"]},{\"id\":\"A5\",\"requires\":[\"A3\",\"A4\"],\"affects\":[\"C5\",\"C6\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C7\"]},{\"id\":\"A7\",\"requires\":[\"A6\"],\"affects\":[\"C8\",\"C9\",\"C10\",\"C11\",\"C12\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"data\"},{\"id\":\"C2\",\"type\":\"review\"},{\"id\":\"C3\",\"type\":\"review\"},{\"id\":\"C4\",\"type\":\"data\"},{\"id\":\"C5\",\"type\":\"data\"},{\"id\":\"C6\",\"type\":\"data\"},{\"id\":\"C7\",\"type\":\"result\"},{\"id\":\"C8\",\"type\":\"data\"},{\"id\":\"C9\",\"type\":\"data\"},{\"id\":\"C10\",\"type\":\"data\"},{\"id\":\"C11\",\"type\":\"data\"},{\"id\":\"C12\",\"type\":\"result\"}],\"derived\":[{\"id\":\"C9\",\"from\":[\"C2\"]},{\"id\":\"C10\",\"from\":[\"C1\",\"C3\",\"C4\",\"C6\"]},{\"id\":\"C11\",\"from\":[\"C7\"]}]}",
+ "usd": 0.020163
+}

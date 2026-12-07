@@ -1,0 +1,4 @@
+{"experiment": "baseline-multi30-YYYYMMDD", "region": "us-east-1",
+ "shards": {
+  "A": {"instance_id": "i-0123456789abcdef0", "type": "g7e.2xlarge", "ip": "203.0.113.10", "model": "Qwen3.8-27B"},
+  "B": {"instance_id": "i-0123456789abcdef1", "type": "g6e.4xlarge", "ip": "203.0.113.11", "model": "UI-Mate-9B"}}}

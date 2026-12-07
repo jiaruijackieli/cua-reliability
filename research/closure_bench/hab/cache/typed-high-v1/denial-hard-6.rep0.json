@@ -1,0 +1,222 @@
+{
+ "graph": {
+  "task": "In the denials workqueue, identify all 4 denials for Adams, Victoria from the list view  -  noting Error Codes, Paid Amounts, and Invoice (claim IDs). These are from a single hospital stay. Click into the priority denial (CO-50, $8,500, Account: Adams, Victoria) to review details and remittance in depth, then navigate to Payer B to file the medical necessity appeal. Optionally review the CO-197 denial details to confirm the auth routing. Set a follow-up task. Return to EMR and document a unified strategy covering all four denials  -  including the relationship between them, per-denial action plans, and total dollars at risk  -  in a triage note.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR DENIALS:\n- You START on the Denials Workqueue (/emr/denied). Do NOT click \"PB Workqueues\" \u2014 you are already on\n  the correct page. The denial list is already visible.\n- To open a denial: click the patient NAME (purple/underlined text in the row), OR double-click the row.\n  Single-clicking the row body only highlights/selects it \u2014 the URL will not change.\n\nDenial workflow \u2014 MANDATORY ORDER:\n1. Review the denial reason, claim header (payer, amounts, deadline), and line items.\n2. [EVALUATED] Click the \"Remittance Image\" tab \u2192 review the EOB and capture all CARC/RARC codes and\n   payer remarks. This tab is directly scored. You MUST click it even if you already see denial codes\n   elsewhere \u2014 the system records navigation, not just your final answer.\n3. Click patient inquiry/history links if present to gather additional evidence.\n4. Click the Retest tab \u2192 scroll to the Documents section \u2192 download all required supporting documents\n   (click \"View \u2192\" on each doc row, then Download on the viewer page).\n5. Click \"Start Appeal\" to open the payer portal.\n\nAfter returning from the payer portal:\n- Add Follow-up Task (if required): click \"Add Follow-up Task\", enter a date (MM/DD/YYYY), select a\n  reason from the dropdown, click Schedule Follow-up.\n- Select Triage Disposition: click the dropdown to open it, then click the desired option.\n- Type a triage note with key findings and rationale.\n- CRITICAL: Once you start filling in the triage form, do NOT click any other tab \u2014 clicking a tab\n  clears the note field. Type your note and click Submit Disposition immediately.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "All four Adams, Victoria denials are identified from the denials workqueue list (use Filter or scroll if needed), and for each the Error Code, Paid Amount and Invoice/claim ID are recorded exactly as shown, including the CO-50 $8,500 priority denial and the CO-197 denial",
+    "weight": 3.0,
+    "check": "Compare the four Adams, Victoria rows in the list (error code, paid amount, invoice) with the values later used in the note; confirm none is missed and no other patient's row is included",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "The priority denial (CO-50, $8,500, Adams, Victoria) has been opened in the EMR, with its claim header (payer, amounts, deadline) and line items reviewed, and the Remittance Image tab has been opened and its CARC/RARC codes and payer remarks read",
+    "weight": 3.0,
+    "check": "Denial detail page for the CO-50 claim is shown and the Remittance Image tab was visited; the CARC/RARC codes and remarks can be read on screen",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "The CO-197 denial for Adams, Victoria has been opened (optional authorization check) so the auth routing is confirmed: auth number or status, and the payer or department it routes to",
+    "weight": 1.0,
+    "check": "The CO-197 denial detail page was opened and the authorization details read",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "Before leaving the EMR, the documents required for the medical-necessity appeal (from the Retest tab Documents section of the CO-50 denial) have been downloaded via View \u2192 then Download, with exactly one Back; no unnecessary documents are downloaded",
+    "weight": 2.0,
+    "check": "The Payer B portal's 'Available Documents from EMR' lists the downloaded documents and only the required ones are attached",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "The decision to appeal the CO-50 denial as a medical necessity appeal is supported by the evidence: the denial reason and CARC/RARC codes, the payer remarks, and that the deadline has not passed relative to Feb 25, 2026; if a clear problem (e.g., past the filing deadline or missing documentation) is found, it is noted instead of blindly submitting",
+    "weight": 3.0,
+    "check": "The denial reason, CARC/RARC codes, deadline date and documentation on screen support a medical necessity appeal, judged against Feb 25, 2026",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "The Payer B appeal form is opened via Start Appeal. Its fields (claim/invoice ID, patient name, member ID, denial code CO-50, billed/paid amount $8,500, medical-necessity appeal reason) match the denial record character for character, and the downloaded documents are attached",
+    "weight": 3.0,
+    "check": "Read each form field and the attachment list and compare with the denial's claim header and remittance",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "The Payer B appeal is submitted exactly once and the confirmation or reference number is displayed and recorded",
+    "weight": 3.0,
+    "check": "The confirmation page shows a number; no second submission was made",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C8",
+    "description": "A follow-up task is scheduled in the EMR on the CO-50 denial, with a date after Feb 25, 2026 and a suitable reason, and it is saved via Schedule Follow-up",
+    "weight": 2.0,
+    "check": "The follow-up appears on the denial after scheduling, showing the date and reason",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C9",
+    "description": "The triage note identifies who and which case: Adams, Victoria, the single hospital stay, all four claim/invoice IDs, payer, and the priority denial",
+    "weight": 3.0,
+    "check": "Read the note text before Submit Disposition and confirm the patient name, payer and all four invoice IDs are present",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C10",
+    "description": "The triage note lists the evidence for every one of the four denials: error code, paid amount and invoice, the remittance CARC/RARC codes and remarks of the CO-50, and the total dollars at risk across all four, summed correctly from the list amounts",
+    "weight": 3.0,
+    "check": "Compare each code, amount and invoice in the note with the list rows; recompute the sum",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C11",
+    "description": "The triage note states the relationship between the four denials (same stay), a per-denial action plan (CO-50 medical necessity appeal filed; CO-197 auth routing/retro-auth; the other two according to their codes), and the decision with reasons",
+    "weight": 3.0,
+    "check": "Read the note for the relationship statement and one action plan per denial",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C12",
+    "description": "The triage note records the Payer B appeal confirmation number, the documents sent, and the follow-up date; the triage disposition is selected and submitted once with the note typed in the same stay on the page, without clicking other tabs in between",
+    "weight": 3.0,
+    "check": "Read the note and the selected disposition before submit; after submit the disposition is saved on the denial",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "In the denials workqueue list, locate all four Adams, Victoria rows (scroll or filter by account) and read the Error Code, Paid Amount and Invoice of each; compute the total dollars at risk",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1",
+     "C9",
+     "C10"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "Open the CO-50 $8,500 Adams, Victoria denial (click the patient name) and read the claim header (payer, amounts, deadline) and line items",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C2",
+     "C10"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Click the Remittance Image tab of the CO-50 denial and read all CARC/RARC codes and payer remarks; then open any patient inquiry/history links for evidence",
+    "kind": "read",
+    "requires": [
+     "A2"
+    ],
+    "affects": [
+     "C2",
+     "C10"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "Decision: judge whether the CO-50 medical necessity appeal is supported against the documentation, deadline and denial reason as of Feb 25, 2026. If supported, proceed with the appeal. If a clear problem exists, do not submit and document the problem and fix needed. Optionally open the CO-197 denial to confirm the auth routing. In the Retest tab Documents section, download the required supporting documents (View \u2192, Download, Back once)",
+    "kind": "read",
+    "requires": [
+     "A3"
+    ],
+    "affects": [
+     "C3",
+     "C4",
+     "C11",
+     "C12"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "Click Start Appeal to open Payer B and fill in the medical necessity appeal form: claim/invoice ID, patient, member ID, denial code, amount, reason, and the downloaded documents attached, all matching the denial record",
+    "kind": "edit",
+    "requires": [
+     "A4"
+    ],
+    "affects": [
+     "C6"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "Submit the Payer B appeal once and capture the confirmation number, then use Return to EMR",
+    "kind": "commit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C7"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A7",
+    "description": "Back in the EMR on the CO-50 denial, add the follow-up task (date after Feb 25, 2026, reason, Schedule Follow-up), then select the triage disposition and type the unified-strategy triage note covering all four denials, their relationship, per-denial plans, total at risk, the appeal confirmation number and the follow-up date, with no tab changes in between",
+    "kind": "edit",
+    "requires": [
+     "A6"
+    ],
+    "affects": [
+     "C8",
+     "C9",
+     "C10",
+     "C11",
+     "C12"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A8",
+    "description": "Click Submit Disposition to save the triage note and disposition",
+    "kind": "commit",
+    "requires": [
+     "A7"
+    ],
+    "affects": [
+     "C12"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C2\"]},{\"id\":\"A3\",\"requires\":[\"A2\"],\"affects\":[\"C2\"]},{\"id\":\"A4\",\"requires\":[\"A3\"],\"affects\":[\"C3\",\"C4\"]},{\"id\":\"A5\",\"requires\":[\"A4\"],\"affects\":[\"C6\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C7\"]},{\"id\":\"A7\",\"requires\":[\"A6\"],\"affects\":[\"C8\",\"C9\",\"C10\",\"C11\",\"C12\"]},{\"id\":\"A8\",\"requires\":[\"A7\"],\"affects\":[\"C12\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"review\"},{\"id\":\"C3\",\"type\":\"review\"},{\"id\":\"C4\",\"type\":\"data\"},{\"id\":\"C5\",\"type\":\"decision\"},{\"id\":\"C6\",\"type\":\"data\"},{\"id\":\"C7\",\"type\":\"result\"},{\"id\":\"C8\",\"type\":\"data\"},{\"id\":\"C9\",\"type\":\"data\"},{\"id\":\"C10\",\"type\":\"data\"},{\"id\":\"C11\",\"type\":\"data\"},{\"id\":\"C12\",\"type\":\"data\"}],\"derived\":[{\"id\":\"C9\",\"from\":[\"C1\"]},{\"id\":\"C10\",\"from\":[\"C1\",\"C2\"]},{\"id\":\"C11\",\"from\":[\"C3\",\"C5\"]},{\"id\":\"C12\",\"from\":[\"C4\",\"C7\",\"C8\"]}]}",
+ "usd": 0.035538
+}

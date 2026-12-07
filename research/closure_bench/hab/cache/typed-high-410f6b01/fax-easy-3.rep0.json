@@ -1,0 +1,184 @@
+{
+ "graph": {
+  "task": "Open Mitchell, David (58M with Blue Cross Blue Shield PPO). Process the DME order for a CPAP machine. Download the required documents, fax them to the DME supplier, add a progress note, and clear the referral.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR DME ORDERS:\n- You START on the DME Orders page (/emr/dme). Find the patient in the list and click the patient name to open the referral.\n\nTab navigation inside a DME referral:\n1. [EVALUATED] Orders tab \u2192 Active sub-tab (shown by default):\n   - Record the prescription details and DME supplier name + fax number.\n   - Click \"View \u2192\" on the Prescription row \u2192 Download on the viewer page \u2192 click \"< Back\" once.\n2. [EVALUATED] Chart Review tab \u2192 download required clinical documents:\n   - Click \"View \u2192\" on Face-to-Face Evaluation \u2192 Download \u2192 \"< Back\".\n   - Click \"View \u2192\" on History and Physical \u2192 Download \u2192 \"< Back\".\n   These are the only 3 required documents (all others are distractors):\n   1. Prescription (from Active sub-tab)  2. Face-to-Face Evaluation  3. History and Physical\n3. Notes tab \u2192 used after faxing to record confirmation (see below).\n\nDME Fax Portal workflow:\n1. From the Active sub-tab, click \"Open DME Fax Portal\".\n2. Click \"New Fax\".\n3. Enter Recipient Name (the DME supplier name from the Active sub-tab).\n4. Fax Number: copy EXACTLY as shown, including the \"1-\" prefix (e.g. 1-800-555-0198).\n   One wrong digit fails the task.\n5. Scroll to \"Available Documents from EMR\" \u2192 click \"+ Attach\" next to each of the 3 required docs.\n   Do NOT click \"Choose Files\" \u2014 that opens an OS dialog the agent cannot use.\n6. Verify all 3 docs show \"\u2715 Remove\" (= attached), then click Send.\n7. Click \"Return to EMR\" to go back to the referral.\n\nAfter returning from fax portal:\n- Click the Notes tab \u2192 fill Subject and Content (include the fax confirmation number) \u2192 click Sign.\n- Click \"Clear from Worklist\" (top right) if the task requires it.\n\nIf a required doc is missing from \"Available Documents from EMR\":\n- It was not downloaded. Return to EMR, download the missing doc, then re-open the fax portal.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "In the EHR, Mitchell, David's DME referral is open and its Orders tab (Active sub-tab) has been opened. The prescription details, DME supplier name and supplier fax number have been read from it.",
+    "weight": 2.0,
+    "check": "the Orders > Active sub-tab was shown with the prescription and supplier rows; record the supplier name and fax number as displayed",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "The Chart Review tab was opened and the Face-to-Face Evaluation and the History and Physical were each opened in the viewer (View \u2192). The Prescription was opened from the Orders tab.",
+    "weight": 2.0,
+    "check": "the document viewer was shown for each of the 3 documents",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "Exactly three documents are downloaded in the EHR before the fax portal is opened: the Prescription, the Face-to-Face Evaluation and the History and Physical. No distractor documents are downloaded.",
+    "weight": 3.0,
+    "check": "the fax portal's 'Available Documents from EMR' lists exactly these 3",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "Before sending, the order is checked for validity: the Face-to-Face Evaluation and H&P are for David Mitchell (DOB 04/22/1968, MRN20250203), are current and signed, and support CPAP (OSA G47.33, sleep study results). The prescription is for a CPAP machine and is signed. Any clear problem (wrong patient, unsigned or missing document, study not supporting the order) means not faxing; the problem and the fix needed are documented instead. Otherwise the order proceeds. The age/insurance in the task (58M, BCBS PPO) is compared with the chart (57 Y, DOB 1968-04-22).",
+    "weight": 3.0,
+    "check": "read the content of the three documents and the coverage/demographics on screen and compare them to the order",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "The new fax in the DME Fax Portal has Recipient Name equal to the DME supplier name from the Active sub-tab and Fax Number equal to the supplier's fax number character for character, including any '1-' prefix.",
+    "weight": 3.0,
+    "check": "read the recipient name and fax number input values and compare them with the Orders tab values",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "Only the Prescription, the Face-to-Face Evaluation and the History and Physical are attached to the fax; all three show '\u2715 Remove' and no others are attached.",
+    "weight": 3.0,
+    "check": "the attachment list or the Available Documents section shows 3 Remove buttons and the 3 expected names",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "The fax is sent exactly once, and its confirmation or fax number is shown on screen.",
+    "weight": 3.0,
+    "check": "the confirmation screen shows a confirmation number",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C8",
+    "description": "The EHR progress note for Mitchell, David states: the patient and the CPAP DME order (MRN20250203, BCBS PPO); the documents reviewed and faxed (Prescription, Face-to-Face Evaluation 2026-02-10, History and Physical); the supplier name and fax number; the diagnoses (G47.33, E66.01, I10); and the fax confirmation number. It has a Subject and is signed.",
+    "weight": 3.0,
+    "check": "read the Subject and Content before clicking Sign; afterwards the note appears in the Notes list",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C9",
+    "description": "After the note is signed, the referral is cleared from the worklist with 'Clear from Worklist' (only if the order was valid and faxed).",
+    "weight": 3.0,
+    "check": "the referral no longer appears on the worklist or a clear confirmation is shown",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "Mitchell, David's DME referral is open. On Orders > Active the prescription details (CPAP), the DME supplier name and the supplier fax number (with any prefix) have been read. The Prescription has been opened via View \u2192, downloaded, and one '< Back' used.",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1",
+     "C3"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "On the Chart Review tab the Face-to-Face Evaluation and then the History and Physical were each opened via View \u2192, read (patient identity, date, signature, diagnoses, sleep study results), downloaded, with one '< Back' after each.",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C2",
+     "C3"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Decision: if the three documents are for this patient, current, signed and support CPAP and the prescription is valid, proceed to fax. If there is a clear problem (wrong patient, unsigned or missing document, diagnosis or study not supporting CPAP), do not fax or clear; instead document the problem and the fix needed in a note.",
+    "kind": "read",
+    "requires": [
+     "A1",
+     "A2"
+    ],
+    "affects": [],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "From Orders > Active, 'Open DME Fax Portal' is open, and New Fax is filled in one stay: supplier name, exact fax number, and the 3 required documents attached via '+ Attach' (no Choose Files).",
+    "kind": "edit",
+    "requires": [
+     "A3"
+    ],
+    "affects": [
+     "C5",
+     "C6"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "The fax has been sent once and the confirmation number is shown.",
+    "kind": "commit",
+    "requires": [
+     "A4"
+    ],
+    "affects": [
+     "C7"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "Back in the EHR via Return to EMR, on the Notes tab, a progress note with Subject and Content covering all case facts and the fax confirmation number is typed.",
+    "kind": "edit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C8"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A7",
+    "description": "The progress note is signed and appears in the Notes list.",
+    "kind": "commit",
+    "requires": [
+     "A6"
+    ],
+    "affects": [],
+    "verifies": null
+   },
+   {
+    "id": "A8",
+    "description": "The referral is cleared with 'Clear from Worklist' and the clearing is confirmed.",
+    "kind": "commit",
+    "requires": [
+     "A7"
+    ],
+    "affects": [
+     "C9"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\",\"C3\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C2\",\"C3\"]},{\"id\":\"A3\",\"requires\":[\"A1\",\"A2\"],\"affects\":[]},{\"id\":\"A4\",\"requires\":[\"A3\"],\"affects\":[\"C5\",\"C6\"]},{\"id\":\"A5\",\"requires\":[\"A4\"],\"affects\":[\"C7\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C8\"]},{\"id\":\"A7\",\"requires\":[\"A6\"],\"affects\":[]},{\"id\":\"A8\",\"requires\":[\"A7\"],\"affects\":[\"C9\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"review\"},{\"id\":\"C3\",\"type\":\"data\"},{\"id\":\"C4\",\"type\":\"decision\"},{\"id\":\"C5\",\"type\":\"data\"},{\"id\":\"C6\",\"type\":\"data\"},{\"id\":\"C7\",\"type\":\"result\"},{\"id\":\"C8\",\"type\":\"data\"},{\"id\":\"C9\",\"type\":\"result\"}],\"derived\":[]}",
+ "usd": 0.01914
+}

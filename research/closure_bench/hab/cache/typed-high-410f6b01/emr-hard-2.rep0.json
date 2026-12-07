@@ -1,0 +1,178 @@
+{
+ "graph": {
+  "task": "Open referral REF-2025-301 for Adams, Paul (63M with Aetna HMO). This patient needs chemotherapy authorization. Review the clinical notes to find the treatment plan and calculate the total number of visits needed for the complete treatment course. Submit the authorization to Aetna requesting the correct number of visits, record the auth number in EMR, and clear the referral.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR WORKLIST:\n- Find the referral by scrolling the patient list or using the search field. Click the patient/referral row to open it.\n\nTab navigation \u2014 all evaluated, must visit in this order:\n1. [EVALUATED] Diagnoses tab \u2192 record all ICD-10 codes shown.\n2. [EVALUATED] Services tab \u2192 record all CPT/HCPCS codes shown.\n3. Referral tab \u2192 capture referral details.\n4. [EVALUATED] General tab \u2192 scroll to Documents section \u2192 for each required doc, click \"View \u2192\" on the\n   RIGHT side of the row (NOT the doc name), then click Download on the viewer page.\n5. [EVALUATED] Coverages tab \u2192 capture payer credentials, portal link, and fax number.\n   SCROLL DOWN after clicking Coverages \u2014 the \"Open Portal\" button is in the \"Payer Portal Access\"\n   section below the coverage details and is not visible without scrolling.\n\nAfter returning from a payer portal:\n- Scroll down to the Communications section \u2192 click Add Note \u2192 fill subject and content\n  (include the confirmation number) \u2192 select category \u2192 Save.\n- Scroll up \u2192 click Clear from Worklist if the task requires it.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "In the EHR, referral REF-2025-301 for Adams, Paul is open and its Diagnoses tab, Services tab, Referral tab, General tab (Documents section) and Coverages tab have all been opened, in that order",
+    "weight": 2.0,
+    "check": "navigation shows each tab was visited; the tabs display Adams, Paul / REF-2025-301",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "The clinical notes document(s) containing the chemotherapy treatment plan have been opened via View \u2192 and downloaded in the EHR. Only the documents the payer needs are downloaded, and they are downloaded before the payer portal is opened",
+    "weight": 3.0,
+    "check": "the document viewer was opened for the clinical notes; they appear under 'Available Documents from EMR' in the payer portal",
+    "required_for": [
+     "A4"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "The total number of visits is calculated from the treatment plan in the clinical notes (for example cycles \u00d7 sessions or days per cycle, as the notes state). The result is the figure used as visits on the Aetna form, expressed in the form's unit of visits",
+    "weight": 3.0,
+    "check": "compare the calculation against the plan text (number of cycles, sessions per cycle) and the visits value on the form",
+    "required_for": [
+     "A4"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "The Aetna (Payer A) form shows the member ID AET301000001 and the patient's details exactly as in the EHR Coverages tab. Every ICD-10 code from the Diagnoses tab (primary C18.9 seen on the Coverages page, plus any others listed) and every CPT/HCPCS code from the Services tab (96413 seen, plus any others) is entered, each in its own field. Dates, such as the service start date, come from the record, not from today's date",
+    "weight": 3.0,
+    "check": "read each field value on the form and compare with the Diagnoses, Services and Coverages tabs",
+    "required_for": [
+     "A4"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "All other fields the form offers are set to match the case, including request type, setting, urgency (standard unless the records show an urgent need) and the requested visits count. The correct visits number from the treatment plan is entered, not a default",
+    "weight": 3.0,
+    "check": "read dropdown, radio and visits field values on the form",
+    "required_for": [
+     "A4"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "Before submitting, the request was confirmed valid: coverage is active (effective 01/01/2026, terminated 12/31/2026), the diagnosis supports chemotherapy, and the clinical documents are complete, signed and for this patient. If a clear problem is found, the request is not submitted and the problem and fix needed are documented instead",
+    "weight": 3.0,
+    "check": "the Coverages tab shows active status; the clinical notes show the patient name, the diagnosis and the signature",
+    "required_for": [
+     "A4"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "The Aetna authorization is submitted exactly once, with the clinical notes attached, and the authorization/confirmation number is shown on screen",
+    "weight": 3.0,
+    "check": "the confirmation page shows an auth number; there is no duplicate submission",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C8",
+    "description": "The EHR note in the Communications section, with subject and category, names Adams, Paul, REF-2025-301, Aetna HMO and member ID, the ICD-10 and CPT codes, the treatment plan with its visit calculation and the number of visits requested, the documents sent, and the Aetna authorization number exactly as shown on the confirmation",
+    "weight": 3.0,
+    "check": "read the note text before saving and then in the Communications list; compare the auth number with the confirmation page",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C9",
+    "description": "After the note is saved, referral REF-2025-301 is cleared from the worklist, only if the submission succeeded and the auth number is recorded",
+    "weight": 3.0,
+    "check": "the referral status or worklist shows it as cleared",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "Open referral REF-2025-301 for Adams, Paul and read the Diagnoses tab (all ICD-10 codes), the Services tab (all CPT/HCPCS codes with units), and the Referral tab (referral details, dates, ordering provider and NPI)",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "In the General tab, Documents section, open the clinical notes with View \u2192 and read the chemotherapy treatment plan (cycles, sessions per cycle, duration, start date). Compute the total visits for the complete course. Check validity: active coverage, diagnosis supports the service, documents signed and for this patient. Decide: proceed if valid; if there is a clear problem, do not submit and document the issue instead",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Download the clinical notes document in the EHR (View \u2192, Download, one Back only). Then open the Coverages tab, scroll down, read the member ID, payer credentials and portal link",
+    "kind": "edit",
+    "requires": [
+     "A2"
+    ],
+    "affects": [
+     "C1",
+     "C2",
+     "C7",
+     "C8"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "Open the Aetna (Payer A) portal from the Coverages tab 'Open Payer A Portal' link, log in with the credentials shown, and fill the prior-auth form in one stay: member and patient details, every ICD-10 and CPT code, the calculated number of visits, dates, request type and other fields, with the clinical notes attached. Then submit once and capture the confirmation/auth number",
+    "kind": "commit",
+    "requires": [
+     "A2",
+     "A3"
+    ],
+    "affects": [
+     "C4",
+     "C5",
+     "C7"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "Use Return to EMR, go to the Communications section, and add a note (subject, category, content with all case facts and the Aetna auth number)",
+    "kind": "edit",
+    "requires": [
+     "A4"
+    ],
+    "affects": [
+     "C8"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "Save the note and confirm it appears in the Communications list",
+    "kind": "commit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C8"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A7",
+    "description": "Scroll up and click Clear from Worklist for REF-2025-301, then confirm the referral is cleared",
+    "kind": "commit",
+    "requires": [
+     "A6"
+    ],
+    "affects": [
+     "C9"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C1\"]},{\"id\":\"A3\",\"requires\":[\"A2\"],\"affects\":[\"C1\",\"C2\"]},{\"id\":\"A4\",\"requires\":[\"A2\",\"A3\"],\"affects\":[\"C4\",\"C5\",\"C7\"]},{\"id\":\"A5\",\"requires\":[\"A4\"],\"affects\":[\"C8\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C8\"]},{\"id\":\"A7\",\"requires\":[\"A6\"],\"affects\":[\"C9\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"data\"},{\"id\":\"C3\",\"type\":\"decision\"},{\"id\":\"C4\",\"type\":\"data\"},{\"id\":\"C5\",\"type\":\"data\"},{\"id\":\"C6\",\"type\":\"decision\"},{\"id\":\"C7\",\"type\":\"data\"},{\"id\":\"C8\",\"type\":\"data\"},{\"id\":\"C9\",\"type\":\"result\"}],\"derived\":[{\"id\":\"C5\",\"from\":[\"C3\"]},{\"id\":\"C7\",\"from\":[\"C2\"]},{\"id\":\"C8\",\"from\":[\"C3\",\"C4\",\"C5\",\"C7\"]}]}",
+ "usd": 0.03381
+}

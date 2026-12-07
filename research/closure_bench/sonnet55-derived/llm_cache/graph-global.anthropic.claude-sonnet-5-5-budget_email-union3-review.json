@@ -1,0 +1,145 @@
+{
+ "task": "Edit the spreadsheet (update items A and B, add the new line item), keep the total below $10,000, export the final version as a PDF and email it to Alice.",
+ "constraints": [
+  {
+   "id": "C1",
+   "description": "Total < $10,000",
+   "weight": 3,
+   "check": "",
+   "required_for": [
+    "A9"
+   ]
+  },
+  {
+   "id": "C2",
+   "description": "Attached PDF represents the final spreadsheet",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A9"
+   ]
+  },
+  {
+   "id": "C3",
+   "description": "Recipient is Alice",
+   "weight": 3,
+   "check": "",
+   "required_for": [
+    "A9"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "A1",
+   "description": "Open the spreadsheet",
+   "kind": "navigate",
+   "requires": [],
+   "affects": [
+    "C1",
+    "C2"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A2",
+   "description": "Edit item A",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C2"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A3",
+   "description": "Edit item B",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C2"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A4",
+   "description": "Add the new line item",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C2"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A5",
+   "description": "Export the spreadsheet as PDF",
+   "kind": "edit",
+   "requires": [
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "affects": [
+    "C1",
+    "C2"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A6",
+   "description": "Open the email client and start a new message",
+   "kind": "navigate",
+   "requires": [],
+   "affects": [
+    "C3"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A7",
+   "description": "Attach the PDF",
+   "kind": "edit",
+   "requires": [
+    "A5",
+    "A6"
+   ],
+   "affects": [
+    "C2"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A8",
+   "description": "Enter Alice as the recipient",
+   "kind": "edit",
+   "requires": [
+    "A6"
+   ],
+   "affects": [
+    "C3"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A9",
+   "description": "Send the email",
+   "kind": "commit",
+   "requires": [
+    "A7",
+    "A8"
+   ],
+   "affects": [],
+   "verifies": null
+  }
+ ]
+}

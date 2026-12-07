@@ -1,0 +1,137 @@
+{
+ "task": "Fix the failing date-parsing test in utils.py, make sure all tests pass, add a CHANGELOG entry, commit with the message 'Fix date parsing' and push to origin/main.",
+ "constraints": [
+  {
+   "id": "C1",
+   "description": "All tests pass",
+   "weight": 3,
+   "check": "",
+   "required_for": [
+    "A7"
+   ]
+  },
+  {
+   "id": "C2",
+   "description": "CHANGELOG has an entry for the fix",
+   "weight": 1,
+   "check": "",
+   "required_for": [
+    "A7"
+   ]
+  },
+  {
+   "id": "C3",
+   "description": "Commit message is 'Fix date parsing'",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A7"
+   ]
+  },
+  {
+   "id": "C4",
+   "description": "Commit contains the fix and the CHANGELOG entry",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A7"
+   ]
+  },
+  {
+   "id": "C5",
+   "description": "origin/main has the commit",
+   "weight": 3,
+   "check": "",
+   "required_for": []
+  }
+ ],
+ "actions": [
+  {
+   "id": "A1",
+   "description": "Open the repository in the editor and terminal",
+   "kind": "navigate",
+   "requires": [],
+   "affects": [],
+   "verifies": null
+  },
+  {
+   "id": "A2",
+   "description": "Fix the date parsing bug in utils.py",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C2",
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A3",
+   "description": "Run the test suite",
+   "kind": "read",
+   "requires": [
+    "A2"
+   ],
+   "affects": [
+    "C1"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A4",
+   "description": "Add the CHANGELOG entry",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C2",
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A5",
+   "description": "Stage the changed files",
+   "kind": "edit",
+   "requires": [
+    "A2",
+    "A4"
+   ],
+   "affects": [
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A6",
+   "description": "Commit with message 'Fix date parsing'",
+   "kind": "edit",
+   "requires": [
+    "A5"
+   ],
+   "affects": [
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A7",
+   "description": "Push to origin/main",
+   "kind": "commit",
+   "requires": [
+    "A6"
+   ],
+   "affects": [
+    "C5"
+   ],
+   "verifies": null
+  }
+ ]
+}

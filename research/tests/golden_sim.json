@@ -1,0 +1,96 @@
+{
+ "corr": {
+  "closurefirst": {
+   "actions": 14.733333,
+   "csr": 0.937037,
+   "detected_frac": 0.8,
+   "detection_delay": 2.352273,
+   "final_violations": 0.266667,
+   "n": 90,
+   "objective": 54.611111,
+   "planner_objective": 70.888889,
+   "recovery": 1.466667,
+   "stale_rate": 0.113586,
+   "success": 0.766667,
+   "success_ci": 0.087872,
+   "verifications": 5.966667
+  },
+  "closurefirst+prog4+checks2": {
+   "actions": 14.622222,
+   "csr": 0.958333,
+   "detected_frac": 0.866667,
+   "detection_delay": 1.604396,
+   "final_violations": 0.177778,
+   "n": 90,
+   "objective": 54.611111,
+   "planner_objective": 70.888889,
+   "recovery": 1.322222,
+   "stale_rate": 0.049327,
+   "success": 0.833333,
+   "success_ci": 0.077427,
+   "verifications": 11.877778
+  },
+  "none": {
+   "actions": 13.366667,
+   "csr": 0.773889,
+   "detected_frac": 0.0,
+   "detection_delay": 0.0,
+   "final_violations": 0.966667,
+   "n": 90,
+   "objective": 70.888889,
+   "planner_objective": 70.888889,
+   "recovery": 0,
+   "stale_rate": 0.0,
+   "success": 0.377778,
+   "success_ci": 0.100728,
+   "verifications": 0
+  }
+ },
+ "default": {
+  "closurefirst": {
+   "actions": 15.1,
+   "csr": 0.972963,
+   "detected_frac": 0.931034,
+   "detection_delay": 2.009259,
+   "final_violations": 0.111111,
+   "n": 90,
+   "objective": 54.611111,
+   "planner_objective": 70.888889,
+   "recovery": 1.822222,
+   "stale_rate": 0.127193,
+   "success": 0.9,
+   "success_ci": 0.062328,
+   "verifications": 6.266667
+  },
+  "closurefirst+prog4+checks2": {
+   "actions": 14.955556,
+   "csr": 0.992778,
+   "detected_frac": 0.991071,
+   "detection_delay": 1.63964,
+   "final_violations": 0.033333,
+   "n": 90,
+   "objective": 54.611111,
+   "planner_objective": 70.888889,
+   "recovery": 1.655556,
+   "stale_rate": 0.052632,
+   "success": 0.966667,
+   "success_ci": 0.037294,
+   "verifications": 12.055556
+  },
+  "none": {
+   "actions": 13.366667,
+   "csr": 0.773889,
+   "detected_frac": 0.0,
+   "detection_delay": 0.0,
+   "final_violations": 0.966667,
+   "n": 90,
+   "objective": 70.888889,
+   "planner_objective": 70.888889,
+   "recovery": 0,
+   "stale_rate": 0.0,
+   "success": 0.377778,
+   "success_ci": 0.100728,
+   "verifications": 0
+  }
+ }
+}

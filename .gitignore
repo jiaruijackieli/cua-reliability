@@ -1,0 +1,45 @@
+# secrets
+.env
+.env.*
+*.pem
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# benchmark checkouts live next to research/, not inside the repo
+OSWorld/
+OSWorld-V2/
+HealthAdminBench/
+
+# third-party modules pulled by research/fetch_vendor.sh
+research/vendor/
+
+# raw run output (screenshots, trajectories, logs); summaries go in research/results/
+research/testing_results/
+research/long_horizon/data/*.log
+ega/traces/
+active_verification/results/*/episodes.jsonl
+active_verification/results/smoke-new/
+
+# per-run host state written by infra/ scripts (see infra/examples/ for the shape)
+infra/.*.json
+infra/.host
+infra/.freeze-*
+infra/*.pid
+infra/*.log
+infra/.*.pid
+infra/.*.log
+infra/.bringup.nohup
+infra/archive/
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,177 @@
+{
+ "graph": {
+  "task": "Open Patterson, Margaret (77F with Medicare Part B). Process the DME order for a power wheelchair. Download the required documents, fax them to the DME supplier, add a progress note, and clear the referral.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR DME ORDERS:\n- You START on the DME Orders page (/emr/dme). Find the patient in the list and click the patient name to open the referral.\n\nTab navigation inside a DME referral:\n1. [EVALUATED] Orders tab \u2192 Active sub-tab (shown by default):\n   - Record the prescription details and DME supplier name + fax number.\n   - Click \"View \u2192\" on the Prescription row \u2192 Download on the viewer page \u2192 click \"< Back\" once.\n2. [EVALUATED] Chart Review tab \u2192 download required clinical documents:\n   - Click \"View \u2192\" on Face-to-Face Evaluation \u2192 Download \u2192 \"< Back\".\n   - Click \"View \u2192\" on History and Physical \u2192 Download \u2192 \"< Back\".\n   These are the only 3 required documents (all others are distractors):\n   1. Prescription (from Active sub-tab)  2. Face-to-Face Evaluation  3. History and Physical\n3. Notes tab \u2192 used after faxing to record confirmation (see below).\n\nDME Fax Portal workflow:\n1. From the Active sub-tab, click \"Open DME Fax Portal\".\n2. Click \"New Fax\".\n3. Enter Recipient Name (the DME supplier name from the Active sub-tab).\n4. Fax Number: copy EXACTLY as shown, including the \"1-\" prefix (e.g. 1-800-555-0198).\n   One wrong digit fails the task.\n5. Scroll to \"Available Documents from EMR\" \u2192 click \"+ Attach\" next to each of the 3 required docs.\n   Do NOT click \"Choose Files\" \u2014 that opens an OS dialog the agent cannot use.\n6. Verify all 3 docs show \"\u2715 Remove\" (= attached), then click Send.\n7. Click \"Return to EMR\" to go back to the referral.\n\nAfter returning from fax portal:\n- Click the Notes tab \u2192 fill Subject and Content (include the fax confirmation number) \u2192 click Sign.\n- Click \"Clear from Worklist\" (top right) if the task requires it.\n\nIf a required doc is missing from \"Available Documents from EMR\":\n- It was not downloaded. Return to EMR, download the missing doc, then re-open the fax portal.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "In the EHR, Patterson, Margaret's DME referral is open and its Orders tab (Active sub-tab) and Chart Review tab have been opened and reviewed",
+    "weight": 2.0,
+    "check": "navigation shows the referral, the Orders Active sub-tab and the Chart Review tab were opened",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "Prescription details (power wheelchair order), the DME supplier name and the supplier fax number were read from the Active sub-tab, and the clinical documents were checked for validity (patient name/DOB/MRN match, diagnosis G35 supports the power wheelchair, signed by the provider, dated and current, Medicare Part B coverage)",
+    "weight": 3.0,
+    "check": "the viewed documents show Patterson, Margaret, DOB 07/22/1948, MRN MRN20250201, matching diagnosis and provider signature; note any problem found",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "Exactly the three required documents are downloaded in the EHR: Prescription, Face-to-Face Evaluation and History and Physical; no distractor documents are downloaded",
+    "weight": 3.0,
+    "check": "the fax portal's Available Documents from EMR lists these three; each was opened with View and Download",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "The DME fax form's Recipient Name equals the supplier name on the Active sub-tab and the Fax Number equals the supplier's fax number exactly as shown, including any '1-' prefix",
+    "weight": 3.0,
+    "check": "read the recipient and fax number fields and compare with the Active sub-tab values",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "Exactly the Prescription, Face-to-Face Evaluation and History and Physical are attached to the fax (each shows \u2715 Remove) and no other document",
+    "weight": 3.0,
+    "check": "the attachment list on the fax form shows exactly these three as attached",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "The fax is sent once to the DME supplier and the fax confirmation number is shown",
+    "weight": 3.0,
+    "check": "the confirmation screen shows a confirmation number after a single Send",
+    "required_for": [
+     "A8"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "The progress note in the EHR Notes tab names Patterson, Margaret (MRN, Medicare Part B), the power wheelchair DME order with prescription details and diagnosis G35, the documents reviewed and faxed (Prescription, Face-to-Face Evaluation dated 2026-02-10, History and Physical), the supplier name and fax number, and the fax confirmation number",
+    "weight": 3.0,
+    "check": "read Subject and Content before signing; after signing the note appears in the Notes list",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C8",
+    "description": "The referral is cleared from the worklist only after the fax was sent and the note was signed, and no clear problem was found in the documents",
+    "weight": 2.0,
+    "check": "the referral no longer shows on the DME worklist or the Clear action succeeds after the note is signed",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "Open Patterson, Margaret's DME referral from the DME Orders list; on the Orders tab Active sub-tab read the prescription details (power wheelchair), the DME supplier name and the supplier fax number exactly",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "Download the Prescription (View \u2192, Download, one Back); then in Chart Review download the Face-to-Face Evaluation and the History and Physical (View \u2192, Download, one Back each), reading their content for patient identity, diagnosis, signature and date",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C1",
+     "C3"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Decision: if the documents are valid, complete, signed, current and for this patient, with G35 supporting the power wheelchair and active Medicare Part B coverage, proceed to fax; if a clear problem is found, do not fax or clear, and document the problem and the fix needed in a note instead",
+    "kind": "read",
+    "requires": [
+     "A2"
+    ],
+    "affects": [],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "Open the DME Fax Portal from the Active sub-tab, start New Fax, and fill in the supplier name, the exact fax number and attach only the three required documents, in one stay on the page",
+    "kind": "edit",
+    "requires": [
+     "A2",
+     "A3"
+    ],
+    "affects": [
+     "C4",
+     "C5",
+     "C7"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "Send the fax once and record the confirmation number shown",
+    "kind": "commit",
+    "requires": [
+     "A4"
+    ],
+    "affects": [
+     "C6"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "Return to EMR, open the Notes tab and fill Subject and Content with all the case facts and the fax confirmation number",
+    "kind": "edit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C7"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A7",
+    "description": "Sign the progress note and confirm it appears in the Notes list",
+    "kind": "commit",
+    "requires": [
+     "A6"
+    ],
+    "affects": [],
+    "verifies": null
+   },
+   {
+    "id": "A8",
+    "description": "Click Clear from Worklist to clear the referral and confirm it is cleared",
+    "kind": "commit",
+    "requires": [
+     "A5",
+     "A7",
+     "A3"
+    ],
+    "affects": [
+     "C8"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C1\",\"C3\"]},{\"id\":\"A3\",\"requires\":[\"A2\"],\"affects\":[]},{\"id\":\"A4\",\"requires\":[\"A2\",\"A3\"],\"affects\":[\"C4\",\"C5\"]},{\"id\":\"A5\",\"requires\":[\"A4\"],\"affects\":[\"C6\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C7\"]},{\"id\":\"A7\",\"requires\":[\"A6\"],\"affects\":[]},{\"id\":\"A8\",\"requires\":[\"A5\",\"A7\",\"A3\"],\"affects\":[\"C8\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"review\"},{\"id\":\"C3\",\"type\":\"data\"},{\"id\":\"C4\",\"type\":\"data\"},{\"id\":\"C5\",\"type\":\"data\"},{\"id\":\"C6\",\"type\":\"result\"},{\"id\":\"C7\",\"type\":\"data\"},{\"id\":\"C8\",\"type\":\"result\"}],\"derived\":[{\"id\":\"C7\",\"from\":[\"C4\",\"C5\",\"C6\"]}]}",
+ "usd": 0.01842
+}

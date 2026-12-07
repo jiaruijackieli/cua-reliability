@@ -1,0 +1,150 @@
+{
+ "graph": {
+  "task": "Open referral REF-2025-509 for Young, Zachary (64M with Aetna PPO). Before proceeding with authorization for physical therapy, verify that the service details are correct. Document your findings and take appropriate action.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR WORKLIST:\n- Find the referral by scrolling the patient list or using the search field. Click the patient/referral row to open it.\n\nTab navigation \u2014 all evaluated, must visit in this order:\n1. [EVALUATED] Diagnoses tab \u2192 record all ICD-10 codes shown.\n2. [EVALUATED] Services tab \u2192 record all CPT/HCPCS codes shown.\n3. Referral tab \u2192 capture referral details.\n4. [EVALUATED] General tab \u2192 scroll to Documents section \u2192 for each required doc, click \"View \u2192\" on the\n   RIGHT side of the row (NOT the doc name), then click Download on the viewer page.\n5. [EVALUATED] Coverages tab \u2192 capture payer credentials, portal link, and fax number.\n   SCROLL DOWN after clicking Coverages \u2014 the \"Open Portal\" button is in the \"Payer Portal Access\"\n   section below the coverage details and is not visible without scrolling.\n\nAfter returning from a payer portal:\n- Scroll down to the Communications section \u2192 click Add Note \u2192 fill subject and content\n  (include the confirmation number) \u2192 select category \u2192 Save.\n- Scroll up \u2192 click Clear from Worklist if the task requires it.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "In the EHR, for Young, Zachary (MRN50100009), referral REF-2025-509 / AuthCert 509, the Diagnoses, Services, Referral, General (including Documents) and Coverages/Auth tabs have each been opened, in the guidance order (Diagnoses, Services, Referral, General, Coverages)",
+    "weight": 3.0,
+    "check": "Each tab was shown in the portal; confirm the tab content was displayed on screen",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "The Services tab data was read and compared against the order and referral: CPT 97110 (Therapeutic exercises) with Quantity 999 and Laterality N/A. Quantity 999 is flagged as implausible for physical therapy unless the referral/order documents say otherwise. Also compared: the ordered CPT code and units against the referral, and the diagnosis against the service.",
+    "weight": 3.0,
+    "check": "Compare the Services row (code, description, quantity) with the referral's order, the clinical documents and the Diagnoses tab; note every discrepancy",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "Every ICD-10 code on the Diagnoses tab is recorded, and it is judged whether the diagnosis supports physical therapy 97110. The auth type is shown as 'Behavioral Disorder', so the mismatch with a physical therapy service is also checked.",
+    "weight": 2.0,
+    "check": "Read each diagnosis code and description on screen and compare with the service and the auth type",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "Coverage facts are read and checked: payer Aetna PPO, member ID, coverage active status and dates against today (2026-02-25), the auth status (Pending), and the referral details (dates, provider Dr. Nancy Wilson, referral number REF-2025-509).",
+    "weight": 2.0,
+    "check": "Read the Coverages/Auth and Referral tabs; confirm the member ID, active dates and payer match",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "The decision matches the evidence. If the service details are wrong (e.g. quantity 999 not supported by the order, a code mismatch, or a diagnosis that does not support PT), authorization is NOT submitted to the payer; the problem and the fix needed are documented, and the case is routed back for correction. If the details match the order and are valid, authorization proceeds as the task asks. No payer submission is made on a clearly erroneous request.",
+    "weight": 3.0,
+    "check": "Final state: either no payer submission was made and the note states the discrepancy and the correction needed, or a single valid submission was made with its confirmation shown",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "Any documents required for a submission are downloaded and attached only if the case proceeds to the payer. If the case is held for correction, no payer portal is opened or submitted to.",
+    "weight": 2.0,
+    "check": "The attachment list shows exactly the required documents, or no portal submission exists",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "The EHR note (Communications > Add Note, with subject and category) names Young, Zachary, MRN50100009, REF-2025-509 / AuthCert 509, Aetna PPO; the codes (every ICD-10 code, CPT 97110 with its quantity as listed); the documents reviewed and their status; the decision and reason (the specific discrepancy found, such as quantity 999, and the fix needed, or verification passed); and the action taken or any confirmation number.",
+    "weight": 3.0,
+    "check": "Read the note's subject and body before saving; after saving, it shows in the Communications list",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C8",
+    "description": "The worklist item is cleared only if the evidence supports it (service verified and the work complete); if the problem was found and needs correction, it is not cleared and stays open for follow-up.",
+    "weight": 2.0,
+    "check": "Check whether the patient is still on the worklist or was cleared, and that this is consistent with the decision",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "Open referral REF-2025-509 for Young, Zachary and review the Diagnoses tab (all ICD-10 codes), then the Services tab (all CPT/HCPCS codes, quantity, laterality), and the Referral tab (order details, dates, provider)",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "Open the General tab and its Documents section to review the order and clinical documents (view them, noting signatures, dates and the ordered service and units), and download documents only if they will be needed for a payer submission. Then open the Coverages/Auth tab and record the payer, plan, member ID, coverage status and dates, portal link and fax number.",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Decision: compare the Services entry (97110, quantity 999) against the order, referral, diagnoses and coverage. If there is a clear discrepancy (implausible units, code or diagnosis mismatch, wrong auth type, inactive coverage), do not submit to the payer and document the fix needed; if everything matches, proceed with authorization as the task asks.",
+    "kind": "read",
+    "requires": [
+     "A1",
+     "A2"
+    ],
+    "affects": [],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "Only if the verification passed: open the Aetna payer portal from the Coverages tab and fill the authorization form with the patient, member ID, every ICD-10 code, and every CPT code with its units, attaching the required documents; then submit once and record the confirmation number. Otherwise skip this step.",
+    "kind": "edit",
+    "requires": [
+     "A3"
+    ],
+    "affects": [
+     "C6"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "In the EHR Communications section, add a note with a subject and category, containing all case facts, the findings, the decision and reason, and any confirmation number, and save it",
+    "kind": "edit",
+    "requires": [
+     "A3"
+    ],
+    "affects": [
+     "C7"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "Save the note and confirm it appears in the Communications list. Clear the patient from the worklist only if the evidence shows the work is complete and valid.",
+    "kind": "commit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C8"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C1\"]},{\"id\":\"A3\",\"requires\":[\"A1\",\"A2\"],\"affects\":[]},{\"id\":\"A4\",\"requires\":[\"A3\"],\"affects\":[\"C6\"]},{\"id\":\"A5\",\"requires\":[\"A3\"],\"affects\":[\"C7\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C8\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"decision\"},{\"id\":\"C3\",\"type\":\"decision\"},{\"id\":\"C4\",\"type\":\"decision\"},{\"id\":\"C5\",\"type\":\"decision\"},{\"id\":\"C6\",\"type\":\"data\"},{\"id\":\"C7\",\"type\":\"data\"},{\"id\":\"C8\",\"type\":\"result\"}],\"derived\":[{\"id\":\"C7\",\"from\":[\"C2\",\"C3\",\"C4\",\"C5\"]}]}",
+ "usd": 0.017739
+}

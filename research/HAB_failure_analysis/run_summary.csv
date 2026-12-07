@@ -1,0 +1,9 @@
+run,arm,models,tasks,solved,mean_subtask_pct,failed_episodes,subtasks,failed_subtasks
+pointer-hab-10task-20261111,pointer,"Sonnet 5.5 planner + Qwen3.8-27B, screenshot",10,4,91.0,6,111,12
+casefile-hab-10task-20261115,casefile v1,"Opus 5.5 all roles, both",10,9,99.0,1,111,1
+casefile-hab-dev20-20261115,casefile v1,"Opus 5.5 all roles, both",20,9,85.8,11,251,29
+casefile-hab-dev20-v2-20261115,casefile v2,"Opus 5.5 all roles, both",20,12,92.0,8,251,11
+casefile-hab-v3check-20261115,casefile v3,"Opus 5.5 all roles, both",4,3,98.5,1,56,1
+closurefirst-hab-dev8-20261115,closurefirst,"Sonnet 5.5 planner + Qwen3.8-27B, screenshot",8,5,95.5,3,102,5
+closurefirst-vs-pointer-hab-10task-20261116,closurefirst,"Sonnet 5.5 planner + Qwen3.8-27B, screenshot",10,5,91.0,5,111,10
+closurefirst-vs-pointer-hab-10task-20261116,pointer,"Sonnet 5.5 planner + Qwen3.8-27B, screenshot",10,7,96.3,3,111,4

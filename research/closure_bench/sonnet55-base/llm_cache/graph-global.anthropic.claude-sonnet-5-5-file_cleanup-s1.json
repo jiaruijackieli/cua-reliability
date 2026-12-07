@@ -1,0 +1,132 @@
+{
+ "task": "In ~/Projects move every .log file to ~/Archive, rename report.txt to report_2024.txt, delete files in ~/Archive older than 2020, zip ~/Archive as archive.zip and upload it to the shared drive.",
+ "constraints": [
+  {
+   "id": "C1",
+   "description": "No .log files remain in ~/Projects",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A4"
+   ]
+  },
+  {
+   "id": "C2",
+   "description": "~/Archive has no files older than 2020",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A7"
+   ]
+  },
+  {
+   "id": "C3",
+   "description": "report.txt renamed to report_2024.txt",
+   "weight": 1,
+   "check": "",
+   "required_for": [
+    "A7"
+   ]
+  },
+  {
+   "id": "C4",
+   "description": "archive.zip contains the final ~/Archive contents",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A7"
+   ]
+  },
+  {
+   "id": "C5",
+   "description": "The shared drive has the latest archive.zip",
+   "weight": 3,
+   "check": "",
+   "required_for": []
+  }
+ ],
+ "actions": [
+  {
+   "id": "A1",
+   "description": "Open the file manager in ~/Projects",
+   "kind": "navigate",
+   "requires": [],
+   "affects": [],
+   "verifies": null
+  },
+  {
+   "id": "A2",
+   "description": "Move all .log files to ~/Archive",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C2",
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A3",
+   "description": "Rename report.txt to report_2024.txt",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C3"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A4",
+   "description": "Delete files older than 2020 in ~/Archive",
+   "kind": "commit",
+   "requires": [
+    "A2"
+   ],
+   "affects": [
+    "C2",
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A5",
+   "description": "Zip ~/Archive as archive.zip",
+   "kind": "edit",
+   "requires": [
+    "A2",
+    "A4"
+   ],
+   "affects": [
+    "C4",
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A6",
+   "description": "Open the shared drive in the browser",
+   "kind": "navigate",
+   "requires": [],
+   "affects": [],
+   "verifies": null
+  },
+  {
+   "id": "A7",
+   "description": "Upload archive.zip",
+   "kind": "commit",
+   "requires": [
+    "A5",
+    "A6"
+   ],
+   "affects": [
+    "C5"
+   ],
+   "verifies": null
+  }
+ ]
+}

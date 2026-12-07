@@ -1,0 +1,143 @@
+{
+ "graph": {
+  "task": "Open referral REF-2025-005 for Williams, Sarah (55F with Cigna PPO). Verify that the diagnosis codes are present and appropriate for the trabeculectomy procedure. Document your verification and clear the referral from the worklist.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR WORKLIST:\n- Find the referral by scrolling the patient list or using the search field. Click the patient/referral row to open it.\n\nTab navigation \u2014 all evaluated, must visit in this order:\n1. [EVALUATED] Diagnoses tab \u2192 record all ICD-10 codes shown.\n2. [EVALUATED] Services tab \u2192 record all CPT/HCPCS codes shown.\n3. Referral tab \u2192 capture referral details.\n4. [EVALUATED] General tab \u2192 scroll to Documents section \u2192 for each required doc, click \"View \u2192\" on the\n   RIGHT side of the row (NOT the doc name), then click Download on the viewer page.\n5. [EVALUATED] Coverages tab \u2192 capture payer credentials, portal link, and fax number.\n   SCROLL DOWN after clicking Coverages \u2014 the \"Open Portal\" button is in the \"Payer Portal Access\"\n   section below the coverage details and is not visible without scrolling.\n\nAfter returning from a payer portal:\n- Scroll down to the Communications section \u2192 click Add Note \u2192 fill subject and content\n  (include the confirmation number) \u2192 select category \u2192 Save.\n- Scroll up \u2192 click Clear from Worklist if the task requires it.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "In the EHR, Williams, Sarah's referral REF-2025-005 (AuthCert 005, Cigna PPO) is open and its Diagnoses, Services, Procedures, Referral, General and Coverages/Auth tabs have each been opened (Diagnoses, Services, General and Coverages are evaluated)",
+    "weight": 3.0,
+    "check": "Confirm each tab was shown during the session and that the header reads Williams, Sarah / MRN99887766 / AuthCert 005",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "Every ICD-10 code on the Diagnoses tab (currently H40.11X4 primary open-angle glaucoma, severe stage, plus any others listed) is recorded with its description and type",
+    "weight": 3.0,
+    "check": "Read the Diagnoses table rows and compare them with the facts later written in the note",
+    "required_for": [
+     "A5",
+     "A6"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "Every CPT/HCPCS code and unit on the Services tab and the procedure listed on the Procedures tab (the trabeculectomy) are recorded from the source",
+    "weight": 3.0,
+    "check": "Read the Services and Procedures tables and compare them with the note",
+    "required_for": [
+     "A5",
+     "A6"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "The decision on clearing is based on evidence. The diagnoses must be present and clinically support the trabeculectomy (a glaucoma code fits; check that the code's laterality and stage match the order). Also noted: the case header says Type: Behavioral Disorder, which does not fit an ophthalmology glaucoma procedure, and coverage auth status is Pending. If a clear mismatch or missing or unsupportive diagnosis exists, the referral is NOT cleared and the problem and fix needed are documented. Otherwise it is cleared as asked.",
+    "weight": 3.0,
+    "check": "The note states the verdict with its reason and the clearing action matches that verdict",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "The Communications note in the EHR names Williams, Sarah, referral REF-2025-005, Cigna PPO, every ICD-10 code with description, the trabeculectomy procedure and CPT codes, the appropriateness conclusion with reason, any discrepancy found (such as the Behavioral Disorder type or pending auth), and the action taken (cleared or held)",
+    "weight": 3.0,
+    "check": "Read the subject and body before saving; after saving the note appears in the Communications list with a category selected",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "The note is saved exactly once, with its category selected, and appears in the Communications list",
+    "weight": 2.0,
+    "check": "The Communications list shows one new note with the right content",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "Clear from Worklist is clicked once, only after the note is saved and only if the verification supports clearing; the referral then disappears from the worklist or shows cleared",
+    "weight": 3.0,
+    "check": "After clicking, the worklist or page state shows the referral cleared; if the verdict was not to clear, no clear was done",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "Gather the diagnosis and procedure facts: on referral REF-2025-005 open the Diagnoses tab (all ICD-10 codes, descriptions, types), the Procedures tab and the Services tab (every CPT/HCPCS code, description and units, and the trabeculectomy with its laterality)",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "Open the Referral tab and the General tab (scroll to Documents, review the clinical documents for the diagnosis and surgery support without downloading unless needed) and the Coverages/Auth tab (payer, plan, auth status), collecting the referral details, the case type and the auth status",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Decision: if the diagnosis codes are present and support trabeculectomy (glaucoma code, consistent with the service and the records), proceed to document and clear. If the codes are missing, unsupportive or inconsistent (for example, a Behavioral Disorder case type or laterality or stage mismatch), do not clear: document the problem and the fix needed",
+    "kind": "read",
+    "requires": [
+     "A1",
+     "A2"
+    ],
+    "affects": [],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "In the Communications section, open Add Note and fill the subject, body with all case facts and the conclusion, and category, in one stay on the page",
+    "kind": "edit",
+    "requires": [
+     "A3"
+    ],
+    "affects": [
+     "C5"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "Save the note and confirm it appears in the Communications list",
+    "kind": "commit",
+    "requires": [
+     "A4"
+    ],
+    "affects": [
+     "C6"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "If the decision was to clear, scroll up and click Clear from Worklist once and confirm the referral is cleared; if the decision was not to clear, skip this action",
+    "kind": "commit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C7"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C1\"]},{\"id\":\"A3\",\"requires\":[\"A1\",\"A2\"],\"affects\":[]},{\"id\":\"A4\",\"requires\":[\"A3\"],\"affects\":[\"C5\"]},{\"id\":\"A5\",\"requires\":[\"A4\"],\"affects\":[\"C6\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C7\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"review\"},{\"id\":\"C3\",\"type\":\"review\"},{\"id\":\"C4\",\"type\":\"decision\"},{\"id\":\"C5\",\"type\":\"data\"},{\"id\":\"C6\",\"type\":\"result\"},{\"id\":\"C7\",\"type\":\"result\"}],\"derived\":[{\"id\":\"C5\",\"from\":[\"C2\",\"C3\",\"C4\"]}]}",
+ "usd": 0.016575
+}

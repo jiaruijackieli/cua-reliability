@@ -1,0 +1,190 @@
+{
+ "task": "Edit the pitch deck: apply the corporate theme, change the title to 'Q3 Results', replace the chart on slide 4 with the new revenue data, make sure there are exactly 10 slides, export it as PDF and email the PDF to Bob.",
+ "constraints": [
+  {
+   "id": "C1",
+   "description": "Title slide reads 'Q3 Results'",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A10"
+   ]
+  },
+  {
+   "id": "C2",
+   "description": "Slide 4 chart shows the new revenue data",
+   "weight": 3,
+   "check": "",
+   "required_for": [
+    "A10"
+   ]
+  },
+  {
+   "id": "C3",
+   "description": "Corporate theme applied",
+   "weight": 1,
+   "check": "",
+   "required_for": [
+    "A10"
+   ]
+  },
+  {
+   "id": "C4",
+   "description": "Exactly 10 slides",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A10"
+   ]
+  },
+  {
+   "id": "C5",
+   "description": "Attached PDF matches the final deck",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A10"
+   ]
+  },
+  {
+   "id": "C6",
+   "description": "Email addressed to Bob",
+   "weight": 3,
+   "check": "",
+   "required_for": [
+    "A10"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "A1",
+   "description": "Open the deck",
+   "kind": "navigate",
+   "requires": [],
+   "affects": [],
+   "verifies": null
+  },
+  {
+   "id": "A2",
+   "description": "Change the title to 'Q3 Results'",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A3",
+   "description": "Replace the slide 4 chart with the new revenue data",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C2",
+    "C3",
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A4",
+   "description": "Apply the corporate theme",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A5",
+   "description": "Delete the extra slides",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C2",
+    "C4",
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A6",
+   "description": "Add a closing slide",
+   "kind": "edit",
+   "requires": [
+    "A5"
+   ],
+   "affects": [
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A7",
+   "description": "Export the deck as PDF",
+   "kind": "edit",
+   "requires": [
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "affects": [
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A8",
+   "description": "Compose a new email to Bob",
+   "kind": "edit",
+   "requires": [],
+   "affects": [
+    "C6"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A9",
+   "description": "Attach the PDF",
+   "kind": "edit",
+   "requires": [
+    "A7",
+    "A8"
+   ],
+   "affects": [
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A10",
+   "description": "Send the email",
+   "kind": "commit",
+   "requires": [
+    "A9",
+    "A8"
+   ],
+   "affects": [],
+   "verifies": null
+  }
+ ]
+}

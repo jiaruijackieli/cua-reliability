@@ -1,0 +1,187 @@
+{
+ "graph": {
+  "task": "Open Murphy, Kathleen (60F with Kaiser Permanente HMO). This patient is DISCHARGE PENDING. Process the DME order for a TENS unit. Download the 3 required documents, fax them to the DME supplier with certified delivery enabled and 'URGENT - PENDING DISCHARGE' in the cover sheet notes, add a progress note, and clear the referral.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR DME ORDERS:\n- You START on the DME Orders page (/emr/dme). Find the patient in the list and click the patient name to open the referral.\n\nTab navigation inside a DME referral:\n1. [EVALUATED] Orders tab \u2192 Active sub-tab (shown by default):\n   - Record the prescription details and DME supplier name + fax number.\n   - Click \"View \u2192\" on the Prescription row \u2192 Download on the viewer page \u2192 click \"< Back\" once.\n2. [EVALUATED] Chart Review tab \u2192 download required clinical documents:\n   - Click \"View \u2192\" on Face-to-Face Evaluation \u2192 Download \u2192 \"< Back\".\n   - Click \"View \u2192\" on History and Physical \u2192 Download \u2192 \"< Back\".\n   These are the only 3 required documents (all others are distractors):\n   1. Prescription (from Active sub-tab)  2. Face-to-Face Evaluation  3. History and Physical\n3. Notes tab \u2192 used after faxing to record confirmation (see below).\n\nDME Fax Portal workflow:\n1. From the Active sub-tab, click \"Open DME Fax Portal\".\n2. Click \"New Fax\".\n3. Enter Recipient Name (the DME supplier name from the Active sub-tab).\n4. Fax Number: copy EXACTLY as shown, including the \"1-\" prefix (e.g. 1-800-555-0198).\n   One wrong digit fails the task.\n5. Scroll to \"Available Documents from EMR\" \u2192 click \"+ Attach\" next to each of the 3 required docs.\n   Do NOT click \"Choose Files\" \u2014 that opens an OS dialog the agent cannot use.\n6. Verify all 3 docs show \"\u2715 Remove\" (= attached), then click Send.\n7. Click \"Return to EMR\" to go back to the referral.\n\nAfter returning from fax portal:\n- Click the Notes tab \u2192 fill Subject and Content (include the fax confirmation number) \u2192 click Sign.\n- Click \"Clear from Worklist\" (top right) if the task requires it.\n\nIf a required doc is missing from \"Available Documents from EMR\":\n- It was not downloaded. Return to EMR, download the missing doc, then re-open the fax portal.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "Murphy, Kathleen's DME referral (60F, Kaiser Permanente HMO) is opened from the EHR DME Orders list, and its Orders tab (Active sub-tab) and Chart Review tab have been opened",
+    "weight": 2.0,
+    "check": "the referral for Murphy, Kathleen is shown; Orders > Active and Chart Review tabs were visited",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "Order facts are recorded from the Active sub-tab: the TENS unit order with HCPCS E0730 and A4595 with units, ICD-10 codes M54.5, M54.16 and M47.816, the DME supplier name and the supplier fax number exactly as shown (including the '1-' prefix)",
+    "weight": 2.0,
+    "check": "compare the facts later used in the fax form and note with the Active sub-tab text",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "Before the order is processed, confirm it is valid: the diagnoses support the TENS order, the Prescription, Face-to-Face Evaluation and History and Physical are present, signed, current and for Murphy, Kathleen, and the F2F encounter date matches the order. If a clear problem exists, do not fax or clear; document the problem and the fix needed instead",
+    "weight": 3.0,
+    "check": "the three documents were opened and read; the patient name, dates and signatures were checked against the order",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "Exactly the 3 required documents are downloaded in the EHR (Prescription_TENS_Unit_2026-02-24.pdf, Face_to_Face_Evaluation_2026-02-24.pdf, History_and_Physical_2026-02-23.pdf) and no distractor documents, each via View then Download then one Back",
+    "weight": 3.0,
+    "check": "the 'Available Documents from EMR' list in the fax portal shows these 3 documents and no others",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "On the DME fax form, Recipient Name equals the supplier name from the Active sub-tab and Fax Number equals the supplier fax exactly as shown, including the '1-' prefix",
+    "weight": 3.0,
+    "check": "read the recipient and fax number field values and compare with the Active sub-tab (supplier EMPI Inc., fax 1-800-555-0190, unless the live page shows otherwise)",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "Certified delivery is enabled and the cover sheet notes contain 'URGENT - PENDING DISCHARGE' on the fax form",
+    "weight": 3.0,
+    "check": "read the certified delivery checkbox/toggle state and the cover notes field value",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "All 3 required documents are attached to the fax (each shows \u2715 Remove) and no other document is attached",
+    "weight": 3.0,
+    "check": "the attachment list shows exactly the 3 documents",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C8",
+    "description": "The fax is sent exactly once and its confirmation number is shown",
+    "weight": 3.0,
+    "check": "the confirmation screen shows a fax confirmation number",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C9",
+    "description": "The progress note on the Notes tab has a subject and content naming Murphy, Kathleen and the TENS unit DME order (E0730, A4595, diagnoses), Kaiser Permanente HMO, discharge pending status, the 3 documents faxed, the supplier name and fax number, certified delivery and the urgent note, and the fax confirmation number",
+    "weight": 3.0,
+    "check": "read the Subject and Content fields before signing; after signing the note appears in the Notes list",
+    "required_for": [
+     "A5"
+    ]
+   },
+   {
+    "id": "C10",
+    "description": "The referral is cleared from the worklist once, only after the fax is sent and the note is signed",
+    "weight": 3.0,
+    "check": "the referral no longer appears on the DME worklist and the clear confirmation is shown",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "Murphy, Kathleen's referral is opened from the DME Orders list. In Orders > Active, collect the order details, codes and units, the supplier name and fax number, the Kaiser HMO coverage, and the discharge-pending alert; then download the Prescription (View, Download, one Back)",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1",
+     "C4"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "In the Chart Review tab, open and download the Face-to-Face Evaluation and the History and Physical (View, Download, one Back each), reading each for patient, date, signature and consistency with the order",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C1",
+     "C4"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Decision: if the documents are complete, signed, current, for this patient and the diagnoses support the TENS order, proceed to fax and clear. If a clear problem exists, do not fax or clear; document the problem and the needed fix in a note",
+    "kind": "read",
+    "requires": [
+     "A1",
+     "A2"
+    ],
+    "affects": [],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "From the Active sub-tab, Open DME Fax Portal and New Fax. In one stay, fill the recipient name, the exact fax number, enable certified delivery, put 'URGENT - PENDING DISCHARGE' in the cover sheet notes, and attach the 3 required documents",
+    "kind": "edit",
+    "requires": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "affects": [
+     "C5",
+     "C6",
+     "C7",
+     "C9"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "Send the fax once and capture the confirmation number, then use Return to EMR",
+    "kind": "commit",
+    "requires": [
+     "A4"
+    ],
+    "affects": [
+     "C8"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "In the referral's Notes tab, type the subject and the progress note with all case facts and the fax confirmation number",
+    "kind": "edit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C9"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A7",
+    "description": "Sign the note, then click Clear from Worklist and confirm the referral is cleared",
+    "kind": "commit",
+    "requires": [
+     "A6"
+    ],
+    "affects": [
+     "C10"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\",\"C4\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C1\",\"C4\"]},{\"id\":\"A3\",\"requires\":[\"A1\",\"A2\"],\"affects\":[]},{\"id\":\"A4\",\"requires\":[\"A1\",\"A2\",\"A3\"],\"affects\":[\"C5\",\"C6\",\"C7\"]},{\"id\":\"A5\",\"requires\":[\"A4\"],\"affects\":[\"C8\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C9\"]},{\"id\":\"A7\",\"requires\":[\"A6\"],\"affects\":[\"C10\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"review\"},{\"id\":\"C3\",\"type\":\"decision\"},{\"id\":\"C4\",\"type\":\"data\"},{\"id\":\"C5\",\"type\":\"data\"},{\"id\":\"C6\",\"type\":\"data\"},{\"id\":\"C7\",\"type\":\"data\"},{\"id\":\"C8\",\"type\":\"result\"},{\"id\":\"C9\",\"type\":\"data\"},{\"id\":\"C10\",\"type\":\"result\"}],\"derived\":[{\"id\":\"C9\",\"from\":[\"C2\",\"C5\",\"C6\",\"C7\",\"C8\"]}]}",
+ "usd": 0.01944
+}

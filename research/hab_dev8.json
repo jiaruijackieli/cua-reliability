@@ -1,0 +1,23 @@
+{
+  "seed": 20261115,
+  "benchmark": "HealthAdminBench v3",
+  "procedure": [
+    "    python research/scripts/hab_pick_tasks.py [--seed 20261111]",
+    ""
+  ],
+  "within": "hab_dev30.json",
+  "excluded": [
+    "hab_pointer10.json"
+  ],
+  "no_extra": true,
+  "tasks": [
+    "benchmark/v3/tasks/prior_auth/emr-easy-2.json",
+    "benchmark/v3/tasks/prior_auth/emr-medium-16.json",
+    "benchmark/v3/tasks/prior_auth/emr-hard-13.json",
+    "benchmark/v3/tasks/appeals_denials/denial-easy-8.json",
+    "benchmark/v3/tasks/appeals_denials/denial-medium-9.json",
+    "benchmark/v3/tasks/appeals_denials/denial-hard-6.json",
+    "benchmark/v3/tasks/dme/fax-easy-3.json",
+    "benchmark/v3/tasks/dme/fax-medium-5.json"
+  ]
+}

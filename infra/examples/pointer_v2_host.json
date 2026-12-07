@@ -1,0 +1,2 @@
+{"experiment": "closurefirst-v2-10task-YYYYMMDD", "policy": "closurefirst", "ip": "203.0.113.10",
+ "instance_id": "i-0123456789abcdef0", "private_ip": "10.0.0.10", "hard_stop_h": 15}

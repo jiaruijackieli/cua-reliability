@@ -1,0 +1,544 @@
+[
+ {
+  "model": "global.anthropic.claude-sonnet-5-5",
+  "variant": "base",
+  "aggregate": {
+   "D_precision": 0.928997859025033,
+   "D_recall": 0.9512553418803419,
+   "D_f1": 0.936603398536448,
+   "D_f1_micro": 0.9319371727748691,
+   "prereq_precision": 0.9732028826856413,
+   "prereq_recall": 0.9956896551724138,
+   "prereq_f1": 0.9836401599062969,
+   "complete_writers": 0.9083333333333333,
+   "premature_closures": 0,
+   "exact_D": 0.375
+  },
+  "scenarios": [
+   {
+    "scenario": "budget_email",
+    "D": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "prereq": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": true,
+    "D_counts": {
+     "tp": 9,
+     "pred": 9,
+     "gold": 9
+    },
+    "missed_D": [],
+    "spurious_D": []
+   },
+   {
+    "scenario": "report_doc",
+    "D": {
+     "precision": 0.9130434782608695,
+     "recall": 1.0,
+     "f1": 0.9545454545454545
+    },
+    "prereq": {
+     "precision": 0.8571428571428571,
+     "recall": 1.0,
+     "f1": 0.923076923076923
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 21,
+     "pred": 23,
+     "gold": 21
+    },
+    "missed_D": [],
+    "spurious_D": [
+     [
+      "A3",
+      "C4"
+     ],
+     [
+      "A4",
+      "C3"
+     ]
+    ]
+   },
+   {
+    "scenario": "flight_booking",
+    "D": {
+     "precision": 0.9166666666666666,
+     "recall": 0.8461538461538461,
+     "f1": 0.8799999999999999
+    },
+    "prereq": {
+     "precision": 1.0,
+     "recall": 0.9655172413793104,
+     "f1": 0.9824561403508771
+    },
+    "complete_writers": 0.8,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 11,
+     "pred": 12,
+     "gold": 13
+    },
+    "missed_D": [
+     [
+      "A2",
+      "C5"
+     ],
+     [
+      "A3",
+      "C5"
+     ]
+    ],
+    "spurious_D": [
+     [
+      "A4",
+      "C3"
+     ]
+    ]
+   },
+   {
+    "scenario": "file_cleanup",
+    "D": {
+     "precision": 0.7272727272727273,
+     "recall": 1.0,
+     "f1": 0.8421052631578948
+    },
+    "prereq": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 8,
+     "pred": 11,
+     "gold": 8
+    },
+    "missed_D": [],
+    "spurious_D": [
+     [
+      "A2",
+      "C5"
+     ],
+     [
+      "A4",
+      "C5"
+     ],
+     [
+      "A5",
+      "C5"
+     ]
+    ]
+   },
+   {
+    "scenario": "pitch_deck",
+    "D": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    },
+    "prereq": {
+     "precision": 0.9655172413793104,
+     "recall": 1.0,
+     "f1": 0.9824561403508771
+    },
+    "complete_writers": 0.6666666666666666,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 14,
+     "pred": 16,
+     "gold": 16
+    },
+    "missed_D": [
+     [
+      "A4",
+      "C1"
+     ],
+     [
+      "A4",
+      "C2"
+     ]
+    ],
+    "spurious_D": [
+     [
+      "A5",
+      "C1"
+     ],
+     [
+      "A6",
+      "C3"
+     ]
+    ]
+   },
+   {
+    "scenario": "git_fix",
+    "D": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "prereq": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": true,
+    "D_counts": {
+     "tp": 8,
+     "pred": 8,
+     "gold": 8
+    },
+    "missed_D": [],
+    "spurious_D": []
+   },
+   {
+    "scenario": "office_order",
+    "D": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "prereq": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": true,
+    "D_counts": {
+     "tp": 10,
+     "pred": 10,
+     "gold": 10
+    },
+    "missed_D": [],
+    "spurious_D": []
+   },
+   {
+    "scenario": "meeting_invite",
+    "D": {
+     "precision": 1.0,
+     "recall": 0.8888888888888888,
+     "f1": 0.9411764705882353
+    },
+    "prereq": {
+     "precision": 0.9629629629629629,
+     "recall": 1.0,
+     "f1": 0.9811320754716981
+    },
+    "complete_writers": 0.8,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 8,
+     "pred": 8,
+     "gold": 9
+    },
+    "missed_D": [
+     [
+      "A2",
+      "C3"
+     ]
+    ],
+    "spurious_D": []
+   }
+  ]
+ },
+ {
+  "model": "global.anthropic.claude-sonnet-5-5",
+  "variant": "derived",
+  "aggregate": {
+   "D_precision": 0.8506692449707156,
+   "D_recall": 0.9861111111111112,
+   "D_f1": 0.9061593749674245,
+   "D_f1_micro": 0.911764705882353,
+   "prereq_precision": 0.9587542087542087,
+   "prereq_recall": 0.9956896551724138,
+   "prereq_f1": 0.9755955858013513,
+   "complete_writers": 0.975,
+   "premature_closures": 0,
+   "exact_D": 0.125
+  },
+  "scenarios": [
+   {
+    "scenario": "budget_email",
+    "D": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "prereq": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": true,
+    "D_counts": {
+     "tp": 9,
+     "pred": 9,
+     "gold": 9
+    },
+    "missed_D": [],
+    "spurious_D": []
+   },
+   {
+    "scenario": "report_doc",
+    "D": {
+     "precision": 0.875,
+     "recall": 1.0,
+     "f1": 0.9333333333333333
+    },
+    "prereq": {
+     "precision": 0.8181818181818182,
+     "recall": 1.0,
+     "f1": 0.9
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 21,
+     "pred": 24,
+     "gold": 21
+    },
+    "missed_D": [],
+    "spurious_D": [
+     [
+      "A3",
+      "C4"
+     ],
+     [
+      "A4",
+      "C3"
+     ],
+     [
+      "A7",
+      "C6"
+     ]
+    ]
+   },
+   {
+    "scenario": "flight_booking",
+    "D": {
+     "precision": 0.9285714285714286,
+     "recall": 1.0,
+     "f1": 0.962962962962963
+    },
+    "prereq": {
+     "precision": 1.0,
+     "recall": 0.9655172413793104,
+     "f1": 0.9824561403508771
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 13,
+     "pred": 14,
+     "gold": 13
+    },
+    "missed_D": [],
+    "spurious_D": [
+     [
+      "A5",
+      "C5"
+     ]
+    ]
+   },
+   {
+    "scenario": "file_cleanup",
+    "D": {
+     "precision": 0.7272727272727273,
+     "recall": 1.0,
+     "f1": 0.8421052631578948
+    },
+    "prereq": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 8,
+     "pred": 11,
+     "gold": 8
+    },
+    "missed_D": [],
+    "spurious_D": [
+     [
+      "A2",
+      "C5"
+     ],
+     [
+      "A4",
+      "C5"
+     ],
+     [
+      "A5",
+      "C5"
+     ]
+    ]
+   },
+   {
+    "scenario": "pitch_deck",
+    "D": {
+     "precision": 0.9411764705882353,
+     "recall": 1.0,
+     "f1": 0.9696969696969697
+    },
+    "prereq": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 16,
+     "pred": 17,
+     "gold": 16
+    },
+    "missed_D": [],
+    "spurious_D": [
+     [
+      "A5",
+      "C1"
+     ]
+    ]
+   },
+   {
+    "scenario": "git_fix",
+    "D": {
+     "precision": 0.6666666666666666,
+     "recall": 1.0,
+     "f1": 0.8
+    },
+    "prereq": {
+     "precision": 0.8888888888888888,
+     "recall": 1.0,
+     "f1": 0.9411764705882353
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 8,
+     "pred": 12,
+     "gold": 8
+    },
+    "missed_D": [],
+    "spurious_D": [
+     [
+      "A2",
+      "C5"
+     ],
+     [
+      "A4",
+      "C5"
+     ],
+     [
+      "A5",
+      "C5"
+     ],
+     [
+      "A6",
+      "C5"
+     ]
+    ]
+   },
+   {
+    "scenario": "office_order",
+    "D": {
+     "precision": 0.6666666666666666,
+     "recall": 1.0,
+     "f1": 0.8
+    },
+    "prereq": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "complete_writers": 1,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 10,
+     "pred": 15,
+     "gold": 10
+    },
+    "missed_D": [],
+    "spurious_D": [
+     [
+      "A2",
+      "C5"
+     ],
+     [
+      "A3",
+      "C5"
+     ],
+     [
+      "A5",
+      "C5"
+     ],
+     [
+      "A6",
+      "C5"
+     ],
+     [
+      "A7",
+      "C5"
+     ]
+    ]
+   },
+   {
+    "scenario": "meeting_invite",
+    "D": {
+     "precision": 1.0,
+     "recall": 0.8888888888888888,
+     "f1": 0.9411764705882353
+    },
+    "prereq": {
+     "precision": 0.9629629629629629,
+     "recall": 1.0,
+     "f1": 0.9811320754716981
+    },
+    "complete_writers": 0.8,
+    "premature_closures": 0,
+    "exact_D": false,
+    "D_counts": {
+     "tp": 8,
+     "pred": 8,
+     "gold": 9
+    },
+    "missed_D": [
+     [
+      "A2",
+      "C3"
+     ]
+    ],
+    "spurious_D": []
+   }
+  ]
+ }
+]

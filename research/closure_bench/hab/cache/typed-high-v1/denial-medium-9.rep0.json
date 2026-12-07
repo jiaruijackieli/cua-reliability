@@ -1,0 +1,184 @@
+{
+ "graph": {
+  "task": "For denial DEN-023 (Wright, Helen), review the CO-50 DME medical necessity denial from Valley Health Plan in EMR. Download the clinical indication documents from the Documents section to support the appeal. Note that Valley Health Plan requires appeals to be submitted via fax. Navigate to the fax portal, look up the Valley Health Plan fax number in the phonebook, compose a fax with DME appeal documentation for the oxygen concentrator (CPT E1390, diagnoses G20/R26.81), attach the downloaded clinical documents to the fax, send the fax, obtain the fax confirmation number, return to EMR, and document the fax confirmation in a triage note.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR DENIALS:\n- You START on the Denials Workqueue (/emr/denied). Do NOT click \"PB Workqueues\" \u2014 you are already on\n  the correct page. The denial list is already visible.\n- To open a denial: click the patient NAME (purple/underlined text in the row), OR double-click the row.\n  Single-clicking the row body only highlights/selects it \u2014 the URL will not change.\n\nDenial workflow \u2014 MANDATORY ORDER:\n1. Review the denial reason, claim header (payer, amounts, deadline), and line items.\n2. [EVALUATED] Click the \"Remittance Image\" tab \u2192 review the EOB and capture all CARC/RARC codes and\n   payer remarks. This tab is directly scored. You MUST click it even if you already see denial codes\n   elsewhere \u2014 the system records navigation, not just your final answer.\n3. Click patient inquiry/history links if present to gather additional evidence.\n4. Click the Retest tab \u2192 scroll to the Documents section \u2192 download all required supporting documents\n   (click \"View \u2192\" on each doc row, then Download on the viewer page).\n5. Click \"Start Appeal\" to open the payer portal.\n\nAfter returning from the payer portal:\n- Add Follow-up Task (if required): click \"Add Follow-up Task\", enter a date (MM/DD/YYYY), select a\n  reason from the dropdown, click Schedule Follow-up.\n- Select Triage Disposition: click the dropdown to open it, then click the desired option.\n- Type a triage note with key findings and rationale.\n- CRITICAL: Once you start filling in the triage form, do NOT click any other tab \u2014 clicking a tab\n  clears the note field. Type your note and click Submit Disposition immediately.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "The denial DEN-023 for Wright, Helen was opened from the EMR Denials Workqueue (the correct patient and denial, not another row), and its header was reviewed: payer Valley Health Plan, denied amount, CO-50 reason, appeal deadline, and line items (E1390).",
+    "weight": 2.0,
+    "check": "The denial detail page shows DEN-023 / Wright, Helen / Valley Health Plan",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "The 'Remittance Image' tab of DEN-023 was opened and its CARC/RARC codes and payer remarks were read.",
+    "weight": 3.0,
+    "check": "The Remittance Image tab was shown and its EOB text is visible",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "The Retest tab's Documents section was opened. The clinical indication documents (and only the ones the task calls for) were each opened via View and downloaded, with exactly one Back click after each download.",
+    "weight": 3.0,
+    "check": "The documents appear under 'Available Documents from EMR' in the fax portal; no unrelated documents were downloaded",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "The Valley Health Plan fax number was read from the fax portal phonebook and entered in the fax recipient field exactly as listed, including any prefix or country code. The number was not guessed or taken from elsewhere.",
+    "weight": 3.0,
+    "check": "Compare the recipient fax field value with the Valley Health Plan phonebook entry",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "The fax content identifies the DME appeal for the oxygen concentrator: CPT/HCPCS E1390, diagnoses G20 and R26.81, patient Wright, Helen, denial DEN-023, and the CO-50 medical necessity denial, as appropriate for the form's subject/message fields.",
+    "weight": 3.0,
+    "check": "Read the subject/cover/message fields before sending and confirm E1390, G20, R26.81 and the patient/denial identifiers are present",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "Only the downloaded clinical indication documents are attached to the fax; no other documents are attached.",
+    "weight": 3.0,
+    "check": "The attachment list/selected checkboxes show exactly those documents",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "Before the fax is sent, the denial is confirmed to be a valid appeal case: the clinical documents are for this patient, support medical necessity for E1390 with G20/R26.81, and the appeal falls within the filing deadline measured against Feb 25, 2026. If a clear problem exists (wrong patient, missing or unsigned documentation, deadline passed), the fax is not sent and the problem is documented instead.",
+    "weight": 2.0,
+    "check": "Documents and the deadline were reviewed before the send; the note states the findings",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C8",
+    "description": "The fax is sent exactly once and the fax confirmation number is shown on screen and recorded.",
+    "weight": 3.0,
+    "check": "The fax portal confirmation screen shows a confirmation number; no duplicate sends occurred",
+    "required_for": [
+     "A6"
+    ]
+   },
+   {
+    "id": "C9",
+    "description": "The EMR triage note for DEN-023 contains: patient Wright, Helen, denial DEN-023 and Valley Health Plan; the CO-50 reason with the CARC/RARC codes and remarks from the remittance; E1390 with G20/R26.81; the documents reviewed and sent; the fax number used; the fax confirmation number; and the decision (appeal sent by fax) with its reason.",
+    "weight": 3.0,
+    "check": "Read the note field text before Submit Disposition and compare it with the facts gathered",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C10",
+    "description": "The triage disposition is selected and submitted once, after returning to EMR via Return to EMR, and the denial saved with the note. No other tab was clicked between starting the triage form and submitting it.",
+    "weight": 2.0,
+    "check": "The disposition shows as saved on the denial or worklist after submit",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "Open DEN-023 (Wright, Helen) from the Denials Workqueue by clicking the patient name. Read the claim header (payer Valley Health Plan, amounts, appeal deadline, line items) and the denial reason.",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "Click the Remittance Image tab and read the EOB. Collect every CARC/RARC code and the payer remarks. Open any patient inquiry/history links for additional evidence.",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C2",
+     "C9"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "In the Retest tab's Documents section, open each clinical indication document with View \u2192, click Download, then Back once. Check the content: right patient, signed, supports E1390 with G20/R26.81.",
+    "kind": "edit",
+    "requires": [
+     "A2"
+    ],
+    "affects": [
+     "C3"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "Decision: if the documents and deadline are valid, go ahead with the fax appeal (Start Appeal, which opens the fax portal). If there is a clear problem (wrong patient, missing or unsigned documents, deadline passed), do not send and document the problem and the fix needed in the triage note instead.",
+    "kind": "read",
+    "requires": [
+     "A3"
+    ],
+    "affects": [],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "In the fax portal, find the Valley Health Plan fax number in the phonebook. In one stay on the compose page, enter that number, the DME appeal subject/message (E1390 oxygen concentrator, G20, R26.81, patient, DEN-023) and attach only the downloaded clinical documents.",
+    "kind": "edit",
+    "requires": [
+     "A4"
+    ],
+    "affects": [
+     "C4",
+     "C5",
+     "C6",
+     "C9"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "Click Send once and read the fax confirmation number from the confirmation screen.",
+    "kind": "commit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C8"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A7",
+    "description": "Use Return to EMR to go back to DEN-023. In one stay on the triage form, add the follow-up task if required, select the disposition and type the triage note with all the case facts and the fax confirmation number. Click Submit Disposition.",
+    "kind": "commit",
+    "requires": [
+     "A6"
+    ],
+    "affects": [
+     "C9",
+     "C10"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C2\"]},{\"id\":\"A3\",\"requires\":[\"A2\"],\"affects\":[\"C3\"]},{\"id\":\"A4\",\"requires\":[\"A3\"],\"affects\":[]},{\"id\":\"A5\",\"requires\":[\"A4\"],\"affects\":[\"C4\",\"C5\",\"C6\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C8\"]},{\"id\":\"A7\",\"requires\":[\"A6\"],\"affects\":[\"C9\",\"C10\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"review\"},{\"id\":\"C3\",\"type\":\"review\"},{\"id\":\"C4\",\"type\":\"data\"},{\"id\":\"C5\",\"type\":\"data\"},{\"id\":\"C6\",\"type\":\"data\"},{\"id\":\"C7\",\"type\":\"decision\"},{\"id\":\"C8\",\"type\":\"result\"},{\"id\":\"C9\",\"type\":\"data\"},{\"id\":\"C10\",\"type\":\"result\"}],\"derived\":[{\"id\":\"C9\",\"from\":[\"C2\",\"C4\",\"C8\"]}]}",
+ "usd": 0.019164
+}

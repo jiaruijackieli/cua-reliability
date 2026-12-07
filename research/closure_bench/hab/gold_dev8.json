@@ -1,0 +1,306 @@
+{
+ "_doc": "Hand-labelled gold D (affects) for the 8 dev8 HAB closure graphs (constraints/actions as the closurefirst planner generated them in closurefirst-hab-dev8-20261115). Labelled 2026-12-01 from the plan text only (no eval files). Rule: an action writes c if doing it (or doing it wrong) can change whether c holds in the portals' recorded state. Opening a record/tab writes the review constraints about it (navigation is recorded); downloads write download constraints whatever the action's kind; deciding changes nothing; a constraint that only says the case is valid (a fact of the record) has no writer; commits write only constraints about their own result (submitted once, confirmation shown, cleared), not the content they finalize; content+saved constraints are written by the edit that types the content. Each task has 'D' (gold affects per action) and 'types' (review/data/decision/result, same definitions as HAB_GRAPH_PROMPT); decision constraints have no writer and should be checked before the first commit.",
+ "denial-easy-8": {
+  "D": {
+   "A1": [
+    "C1"
+   ],
+   "A2": [
+    "C2"
+   ],
+   "A3": [
+    "C3"
+   ],
+   "A4": [],
+   "A5": [
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+   ],
+   "A6": [
+    "C8"
+   ]
+  },
+  "types": {
+   "C1": "review",
+   "C2": "review",
+   "C3": "review",
+   "C4": "data",
+   "C5": "data",
+   "C6": "data",
+   "C7": "data",
+   "C8": "result"
+  }
+ },
+ "denial-hard-6": {
+  "D": {
+   "A1": [
+    "C1"
+   ],
+   "A2": [
+    "C2"
+   ],
+   "A3": [
+    "C2"
+   ],
+   "A4": [
+    "C3",
+    "C4"
+   ],
+   "A5": [
+    "C6"
+   ],
+   "A6": [
+    "C7"
+   ],
+   "A7": [
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "A8": []
+  },
+  "types": {
+   "C1": "review",
+   "C2": "review",
+   "C3": "review",
+   "C4": "data",
+   "C5": "decision",
+   "C6": "data",
+   "C7": "result",
+   "C8": "data",
+   "C9": "data",
+   "C10": "data",
+   "C11": "data",
+   "C12": "data"
+  }
+ },
+ "denial-medium-9": {
+  "D": {
+   "A1": [
+    "C1"
+   ],
+   "A2": [
+    "C2"
+   ],
+   "A3": [
+    "C3"
+   ],
+   "A4": [],
+   "A5": [
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "A6": [
+    "C8"
+   ],
+   "A7": [
+    "C9",
+    "C10"
+   ]
+  },
+  "types": {
+   "C1": "review",
+   "C2": "review",
+   "C3": "data",
+   "C4": "data",
+   "C5": "data",
+   "C6": "data",
+   "C7": "decision",
+   "C8": "result",
+   "C9": "data",
+   "C10": "result"
+  }
+ },
+ "fax-easy-3": {
+  "D": {
+   "A1": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "A2": [
+    "C2",
+    "C3"
+   ],
+   "A3": [],
+   "A4": [
+    "C5",
+    "C6"
+   ],
+   "A5": [
+    "C7"
+   ],
+   "A6": [
+    "C8"
+   ],
+   "A7": [],
+   "A8": [
+    "C9"
+   ]
+  },
+  "types": {
+   "C1": "review",
+   "C2": "review",
+   "C3": "data",
+   "C4": "decision",
+   "C5": "data",
+   "C6": "data",
+   "C7": "result",
+   "C8": "data",
+   "C9": "result"
+  }
+ },
+ "fax-medium-5": {
+  "D": {
+   "A1": [
+    "C1",
+    "C2",
+    "C4"
+   ],
+   "A2": [
+    "C1",
+    "C4"
+   ],
+   "A3": [],
+   "A4": [
+    "C5",
+    "C6",
+    "C7"
+   ],
+   "A5": [
+    "C8"
+   ],
+   "A6": [
+    "C9"
+   ],
+   "A7": [
+    "C10"
+   ]
+  },
+  "types": {
+   "C1": "review",
+   "C2": "review",
+   "C3": "decision",
+   "C4": "data",
+   "C5": "data",
+   "C6": "data",
+   "C7": "data",
+   "C8": "result",
+   "C9": "data",
+   "C10": "result"
+  }
+ },
+ "emr-easy-2": {
+  "D": {
+   "A1": [
+    "C1",
+    "C2"
+   ],
+   "A2": [
+    "C1",
+    "C2"
+   ],
+   "A3": [
+    "C1",
+    "C4"
+   ],
+   "A4": [
+    "C1",
+    "C3"
+   ],
+   "A5": [
+    "C6"
+   ],
+   "A6": [
+    "C7"
+   ]
+  },
+  "types": {
+   "C1": "review",
+   "C2": "review",
+   "C3": "review",
+   "C4": "review",
+   "C5": "decision",
+   "C6": "data",
+   "C7": "result"
+  }
+ },
+ "emr-hard-13": {
+  "D": {
+   "A1": [
+    "C1",
+    "C2"
+   ],
+   "A2": [
+    "C1",
+    "C2"
+   ],
+   "A3": [],
+   "A4": [
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "A5": [
+    "C6"
+   ],
+   "A6": [
+    "C7"
+   ],
+   "A7": [
+    "C8"
+   ]
+  },
+  "types": {
+   "C1": "review",
+   "C2": "review",
+   "C3": "decision",
+   "C4": "data",
+   "C5": "data",
+   "C6": "result",
+   "C7": "data",
+   "C8": "result"
+  }
+ },
+ "emr-medium-16": {
+  "D": {
+   "A1": [
+    "C1",
+    "C2"
+   ],
+   "A2": [
+    "C1"
+   ],
+   "A3": [
+    "C4"
+   ],
+   "A4": [
+    "C5"
+   ],
+   "A5": [
+    "C6"
+   ],
+   "A6": [
+    "C7"
+   ],
+   "A7": [
+    "C8"
+   ]
+  },
+  "types": {
+   "C1": "review",
+   "C2": "review",
+   "C3": "decision",
+   "C4": "data",
+   "C5": "data",
+   "C6": "result",
+   "C7": "data",
+   "C8": "result"
+  }
+ }
+}

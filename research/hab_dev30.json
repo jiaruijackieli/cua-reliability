@@ -1,0 +1,40 @@
+{
+  "seed": 20261115,
+  "benchmark": "HealthAdminBench v3",
+  "procedure": [
+    "dev = the 10 tasks already run with pointer (hab_pointer10.json, seen during the casefile design) + 20 more, drawn per type (prior_auth 9, appeals_denials 9, dme 2), round-robin over easy/medium/hard, seeded.",
+    "test = every remaining v3 task (105). Only dev is used for building/tuning; test is run once, at the end."
+  ],
+  "tasks": [
+    "benchmark/v3/tasks/prior_auth/emr-easy-4.json",
+    "benchmark/v3/tasks/prior_auth/emr-medium-17.json",
+    "benchmark/v3/tasks/prior_auth/emr-hard-2.json",
+    "benchmark/v3/tasks/prior_auth/emr-easy-19.json",
+    "benchmark/v3/tasks/appeals_denials/denial-easy-4.json",
+    "benchmark/v3/tasks/appeals_denials/denial-medium-19.json",
+    "benchmark/v3/tasks/appeals_denials/denial-hard-8.json",
+    "benchmark/v3/tasks/appeals_denials/denial-easy-16.json",
+    "benchmark/v3/tasks/dme/fax-easy-1.json",
+    "benchmark/v3/tasks/dme/fax-hard-4.json",
+    "benchmark/v3/tasks/prior_auth/emr-easy-10.json",
+    "benchmark/v3/tasks/prior_auth/emr-medium-16.json",
+    "benchmark/v3/tasks/prior_auth/emr-hard-10.json",
+    "benchmark/v3/tasks/prior_auth/emr-easy-2.json",
+    "benchmark/v3/tasks/prior_auth/emr-medium-3.json",
+    "benchmark/v3/tasks/prior_auth/emr-hard-3.json",
+    "benchmark/v3/tasks/prior_auth/emr-easy-20.json",
+    "benchmark/v3/tasks/prior_auth/emr-medium-18.json",
+    "benchmark/v3/tasks/prior_auth/emr-hard-13.json",
+    "benchmark/v3/tasks/appeals_denials/denial-easy-17.json",
+    "benchmark/v3/tasks/appeals_denials/denial-medium-12.json",
+    "benchmark/v3/tasks/appeals_denials/denial-hard-19.json",
+    "benchmark/v3/tasks/appeals_denials/denial-easy-7.json",
+    "benchmark/v3/tasks/appeals_denials/denial-medium-9.json",
+    "benchmark/v3/tasks/appeals_denials/denial-hard-13.json",
+    "benchmark/v3/tasks/appeals_denials/denial-easy-8.json",
+    "benchmark/v3/tasks/appeals_denials/denial-medium-2.json",
+    "benchmark/v3/tasks/appeals_denials/denial-hard-6.json",
+    "benchmark/v3/tasks/dme/fax-easy-3.json",
+    "benchmark/v3/tasks/dme/fax-medium-5.json"
+  ]
+}

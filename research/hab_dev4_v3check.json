@@ -1,0 +1,11 @@
+{
+  "procedure": [
+    "v3 rule check: the 4 dev20 tasks failed by note category / case type in v2"
+  ],
+  "tasks": [
+    "benchmark/v3/tasks/prior_auth/emr-easy-2.json",
+    "benchmark/v3/tasks/prior_auth/emr-hard-10.json",
+    "benchmark/v3/tasks/prior_auth/emr-medium-16.json",
+    "benchmark/v3/tasks/prior_auth/emr-medium-18.json"
+  ]
+}

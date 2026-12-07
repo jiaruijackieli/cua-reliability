@@ -1,0 +1,162 @@
+{
+ "task": "Book the cheapest nonstop flight from SFO to JFK on December 3 for under $400 with a window seat, pay with the saved Visa card, then add the trip to the calendar.",
+ "constraints": [
+  {
+   "id": "C1",
+   "description": "Booked flight is nonstop SFO->JFK on Dec 3",
+   "weight": 3,
+   "check": "",
+   "required_for": [
+    "A7"
+   ]
+  },
+  {
+   "id": "C2",
+   "description": "Total price < $400",
+   "weight": 3,
+   "check": "",
+   "required_for": [
+    "A7"
+   ]
+  },
+  {
+   "id": "C3",
+   "description": "Window seat selected",
+   "weight": 1,
+   "check": "",
+   "required_for": [
+    "A7"
+   ]
+  },
+  {
+   "id": "C4",
+   "description": "Paid with the saved Visa",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A7"
+   ]
+  },
+  {
+   "id": "C5",
+   "description": "Calendar event matches the booked flight",
+   "weight": 2,
+   "check": "",
+   "required_for": []
+  }
+ ],
+ "actions": [
+  {
+   "id": "A1",
+   "description": "Open the airline website",
+   "kind": "navigate",
+   "requires": [],
+   "affects": [],
+   "verifies": null
+  },
+  {
+   "id": "A2",
+   "description": "Search SFO to JFK on December 3",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C2",
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A3",
+   "description": "Filter nonstop flights and sort by price",
+   "kind": "edit",
+   "requires": [
+    "A2"
+   ],
+   "affects": [
+    "C1",
+    "C2",
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A4",
+   "description": "Select the cheapest flight",
+   "kind": "edit",
+   "requires": [
+    "A3"
+   ],
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A5",
+   "description": "Choose a window seat",
+   "kind": "edit",
+   "requires": [
+    "A4"
+   ],
+   "affects": [
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A6",
+   "description": "Select the saved Visa as payment",
+   "kind": "edit",
+   "requires": [
+    "A4"
+   ],
+   "affects": [
+    "C2",
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A7",
+   "description": "Purchase the ticket",
+   "kind": "commit",
+   "requires": [
+    "A5",
+    "A6"
+   ],
+   "affects": [],
+   "verifies": null
+  },
+  {
+   "id": "A8",
+   "description": "Open the calendar",
+   "kind": "navigate",
+   "requires": [],
+   "affects": [],
+   "verifies": null
+  },
+  {
+   "id": "A9",
+   "description": "Create an event with the flight details",
+   "kind": "edit",
+   "requires": [
+    "A7",
+    "A8"
+   ],
+   "affects": [
+    "C5"
+   ],
+   "verifies": null
+  }
+ ]
+}

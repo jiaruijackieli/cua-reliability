@@ -1,0 +1,4 @@
+{"experiment": "closurefirst-multi30-YYYYMMDD", "model": "Qwen3.8-27B", "queue_host": "A", "policy": "closurefirst",
+ "compare": ["research/testing_results/BASELINE_RUN/Qwen3.8-27B"],
+ "hosts": {
+  "A": {"instance_id": "i-0123456789abcdef0", "ip": "203.0.113.10", "private_ip": "10.0.0.10", "ami": "ami-XXXXXXXX"}}}

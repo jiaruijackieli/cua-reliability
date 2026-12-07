@@ -1,0 +1,164 @@
+{
+ "task": "Update the quarterly report: replace the revenue figure with $4.2M, delete the obsolete appendix, make all headings bold, add a table of contents, keep it at most 5 pages, save it as report_final.docx and export a PDF copy.",
+ "constraints": [
+  {
+   "id": "C1",
+   "description": "Revenue figure reads $4.2M",
+   "weight": 3,
+   "check": "",
+   "required_for": []
+  },
+  {
+   "id": "C2",
+   "description": "All headings are bold",
+   "weight": 1,
+   "check": "",
+   "required_for": []
+  },
+  {
+   "id": "C3",
+   "description": "Table of contents is present and up to date",
+   "weight": 2,
+   "check": "",
+   "required_for": []
+  },
+  {
+   "id": "C4",
+   "description": "Document is at most 5 pages",
+   "weight": 2,
+   "check": "",
+   "required_for": []
+  },
+  {
+   "id": "C5",
+   "description": "report_final.docx contains the final content",
+   "weight": 2,
+   "check": "",
+   "required_for": []
+  },
+  {
+   "id": "C6",
+   "description": "PDF matches the final document",
+   "weight": 2,
+   "check": "",
+   "required_for": []
+  }
+ ],
+ "actions": [
+  {
+   "id": "A1",
+   "description": "Open the report in the word processor",
+   "kind": "navigate",
+   "requires": [],
+   "affects": [],
+   "verifies": null
+  },
+  {
+   "id": "A2",
+   "description": "Insert a table of contents after the title",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A3",
+   "description": "Replace the revenue figure with $4.2M",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A4",
+   "description": "Make all headings bold",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A5",
+   "description": "Delete the obsolete appendix",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A6",
+   "description": "Update the table of contents",
+   "kind": "edit",
+   "requires": [
+    "A2",
+    "A4",
+    "A5"
+   ],
+   "affects": [
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A7",
+   "description": "Save as report_final.docx",
+   "kind": "edit",
+   "requires": [
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "affects": [
+    "C5"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A8",
+   "description": "Export as PDF",
+   "kind": "edit",
+   "requires": [
+    "A7"
+   ],
+   "affects": [
+    "C6"
+   ],
+   "verifies": null
+  }
+ ]
+}

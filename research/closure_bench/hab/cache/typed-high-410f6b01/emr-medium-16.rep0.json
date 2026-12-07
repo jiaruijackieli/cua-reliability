@@ -1,0 +1,163 @@
+{
+ "graph": {
+  "task": "Open referral REF-2025-406 for Norton, Oscar (60M with Anthem Blue Cross PPO). Submit a prior authorization request for epidural steroid injection to the Payer B portal. Record the authorization number in EMR and clear the referral.\nTreat the current benchmark date as Wednesday, February 25, 2026.\n\n<HEALTHCARE_WORKFLOW_GUIDANCE>\n(This guidance was written for another harness: where it names actions such as click_coord, type_text, scroll or navigate_to, use your own tools for the same operation.)\nACTION SYNTAX (coordinate / screenshot mode):\n- Click: click_coord(x, y) | Type: type_text(\"value\") | Scroll: scroll(0, \u00b1pixels) | Navigate: navigate_to(\"url\")\n- Always click a field before typing. Use type_text() to enter values \u2014 do NOT use fill() or select().\n- Dates: click the CENTER of the date text field once, then immediately type_text(\"MM/DD/YYYY\") as a full string.\n  Do NOT click individual day/month/year segments \u2014 click once in the middle of the field.\n- Dropdowns: click_coord to open, then click_coord on the desired option in the list that appears below.\n- VISIBILITY: A button must be fully visible on screen before clicking. If it is cut off at the bottom edge,\n  scroll down to bring it fully into view first \u2014 especially for Submit, Save, and Next buttons.\n\nDOCUMENT TRANSFER:\n- Download all required documents in EMR BEFORE navigating to any payer or fax portal.\n- To open a document: click the \"View \u2192\" button on the RIGHT side of the document row.\n  Do NOT click the document name/title \u2014 that does nothing.\n- On the viewer page, click Download. Then click \"< Back\" EXACTLY ONCE to return to the referral/denial page.\n  Clicking back a second time takes you to the worklist and you will lose your place.\n- Downloaded documents are automatically tracked and appear in the \"Available Documents from EMR\"\n  section inside payer portals and the fax portal.\n- If a required document is missing from that section: it was not downloaded \u2014 scrolling will not help.\n  Return to EMR, download the missing document, then re-open the portal.\n- Do NOT click \"Choose Files\" buttons \u2014 those open OS dialogs the agent cannot use.\n\nMULTI-PORTAL WORKFLOW:\n- Gather all information and download all documents in EMR before leaving for a payer portal.\n- Navigate to the payer portal via: \"Start Appeal\" button (denials) or the Coverages tab portal link (worklist).\n- Never navigate back mid-form \u2014 progress will be lost.\n- After portal submission, use \"Return to EMR\" to navigate back, then add a note with the confirmation number.\n\nEMR WORKLIST:\n- Find the referral by scrolling the patient list or using the search field. Click the patient/referral row to open it.\n\nTab navigation \u2014 all evaluated, must visit in this order:\n1. [EVALUATED] Diagnoses tab \u2192 record all ICD-10 codes shown.\n2. [EVALUATED] Services tab \u2192 record all CPT/HCPCS codes shown.\n3. Referral tab \u2192 capture referral details.\n4. [EVALUATED] General tab \u2192 scroll to Documents section \u2192 for each required doc, click \"View \u2192\" on the\n   RIGHT side of the row (NOT the doc name), then click Download on the viewer page.\n5. [EVALUATED] Coverages tab \u2192 capture payer credentials, portal link, and fax number.\n   SCROLL DOWN after clicking Coverages \u2014 the \"Open Portal\" button is in the \"Payer Portal Access\"\n   section below the coverage details and is not visible without scrolling.\n\nAfter returning from a payer portal:\n- Scroll down to the Communications section \u2192 click Add Note \u2192 fill subject and content\n  (include the confirmation number) \u2192 select category \u2192 Save.\n- Scroll up \u2192 click Clear from Worklist if the task requires it.\n</HEALTHCARE_WORKFLOW_GUIDANCE>",
+  "constraints": [
+   {
+    "id": "C1",
+    "description": "In the EHR, Norton, Oscar's referral REF-2025-406 has its Diagnoses, Services, Referral, General (Documents section) and Coverages/Auth tabs opened, in the order the guidance gives, before any payer portal is opened",
+    "weight": 2.0,
+    "check": "Each tab was shown in the EHR navigation; the referral number on screen is REF-2025-406 and the patient is Norton, Oscar (MRN40100006)",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C2",
+    "description": "Every ICD-10 code on the Diagnoses tab and every CPT/HCPCS code with its units on the Services tab are recorded exactly from the EHR, including those for the epidural steroid injection",
+    "weight": 3.0,
+    "check": "Compare the code lists read from the tabs with the codes later entered in the Payer B form",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C3",
+    "description": "Before submitting, confirm the request is valid: the diagnoses support the epidural steroid injection (lumbar radiculopathy with failed conservative treatment), coverage is active (Anthem Blue Cross PPO, member ANT406000006, effective 01/01/2026, terminates 2026-12-31), and the required clinical documents are present, signed, current and for this patient. If a clear problem exists (diagnosis does not support the service, coverage inactive, wrong patient or unsigned document), do not submit; document the problem and the fix needed. Otherwise proceed",
+    "weight": 3.0,
+    "check": "Read the Diagnoses, Services, Coverages and Documents content and state which outcome applies; the status reads active and the dates cover Feb 25, 2026",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C4",
+    "description": "The required documents from the General tab Documents section are downloaded in the EHR via View \u2192 then Download, with one Back click, before leaving for the payer portal. Only the documents the prior authorization needs are downloaded and attached, no others",
+    "weight": 3.0,
+    "check": "The 'Available Documents from EMR' section in the Payer B portal lists the downloaded documents; the attachments on the request match exactly the required ones",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C5",
+    "description": "The Payer B portal is opened via the Open Portal button in the Payer Portal Access section of the Coverages/Auth tab. The form's member ID (ANT406000006), patient name, date of birth (1965-09-14), payer, every ICD-10 code, every CPT/HCPCS code with units, and the ordering provider match the EHR exactly",
+    "weight": 3.0,
+    "check": "Read each form field value before Submit and compare with the EHR values collected",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C6",
+    "description": "The prior authorization request is submitted exactly once to the Payer B portal and the confirmation/authorization number is displayed",
+    "weight": 3.0,
+    "check": "The confirmation page shows an authorization number; no duplicate submission was made",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C7",
+    "description": "The EHR note (Communications section, Add Note, with subject and category) names Norton, Oscar, REF-2025-406, Anthem Blue Cross PPO and member ID, the epidural steroid injection with its CPT and ICD-10 codes, the documents sent, the Payer B submission and the exact authorization/confirmation number",
+    "weight": 3.0,
+    "check": "Read the note's subject and content before saving, then confirm it appears in the Communications list",
+    "required_for": [
+     "A7"
+    ]
+   },
+   {
+    "id": "C8",
+    "description": "After the note is saved, the referral is cleared from the worklist using Clear from Worklist, only once the authorization was submitted and recorded",
+    "weight": 3.0,
+    "check": "The referral no longer appears on the worklist or shows a cleared status",
+    "required_for": []
+   }
+  ],
+  "actions": [
+   {
+    "id": "A1",
+    "description": "In the EHR, with REF-2025-406 open, read the Diagnoses tab (all ICD-10 codes with descriptions) and then the Services tab (all CPT/HCPCS codes with descriptions and units), then the Referral tab (referral details, ordering provider, dates)",
+    "kind": "read",
+    "requires": [],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A2",
+    "description": "Open the General tab, scroll to Documents and review the documents, noting which are required, signed and for this patient. Then open the Coverages/Auth tab and capture the payer, member ID, status, effective and termination dates, and the portal link, scrolling to Payer Portal Access",
+    "kind": "read",
+    "requires": [
+     "A1"
+    ],
+    "affects": [
+     "C1"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A3",
+    "description": "Decision: if the diagnosis supports the injection, coverage is active and the documents are complete and valid, proceed. Otherwise do not submit; write the problem and the fix needed in an EHR note. Download each required document from the General tab (View \u2192, Download, Back once) before opening any portal",
+    "kind": "edit",
+    "requires": [
+     "A2"
+    ],
+    "affects": [
+     "C4"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A4",
+    "description": "Open the Payer B portal via Open Portal on the Coverages/Auth tab and fill the prior authorization form in one stay on the page: patient, member ID, every ICD-10 code, every CPT/HCPCS code with units, provider, and attach the required downloaded documents",
+    "kind": "edit",
+    "requires": [
+     "A3"
+    ],
+    "affects": [
+     "C5"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A5",
+    "description": "Submit the Payer B prior authorization request once, and read the confirmation/authorization number shown",
+    "kind": "commit",
+    "requires": [
+     "A4"
+    ],
+    "affects": [
+     "C6"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A6",
+    "description": "Use Return to EMR, scroll to the Communications section, click Add Note and type the subject and the content with all the case facts and the authorization number, and select the category",
+    "kind": "edit",
+    "requires": [
+     "A5"
+    ],
+    "affects": [
+     "C7"
+    ],
+    "verifies": null
+   },
+   {
+    "id": "A7",
+    "description": "Save the note, confirm it appears in the Communications list, scroll up and click Clear from Worklist for the referral",
+    "kind": "commit",
+    "requires": [
+     "A6"
+    ],
+    "affects": [
+     "C8"
+    ],
+    "verifies": null
+   }
+  ]
+ },
+ "raw": "{\"actions\":[{\"id\":\"A1\",\"requires\":[],\"affects\":[\"C1\"]},{\"id\":\"A2\",\"requires\":[\"A1\"],\"affects\":[\"C1\"]},{\"id\":\"A3\",\"requires\":[\"A2\"],\"affects\":[\"C4\"]},{\"id\":\"A4\",\"requires\":[\"A3\"],\"affects\":[\"C5\"]},{\"id\":\"A5\",\"requires\":[\"A4\"],\"affects\":[\"C6\"]},{\"id\":\"A6\",\"requires\":[\"A5\"],\"affects\":[\"C7\"]},{\"id\":\"A7\",\"requires\":[\"A6\"],\"affects\":[\"C8\"]}],\"constraints\":[{\"id\":\"C1\",\"type\":\"review\"},{\"id\":\"C2\",\"type\":\"review\"},{\"id\":\"C3\",\"type\":\"decision\"},{\"id\":\"C4\",\"type\":\"data\"},{\"id\":\"C5\",\"type\":\"data\"},{\"id\":\"C6\",\"type\":\"result\"},{\"id\":\"C7\",\"type\":\"data\"},{\"id\":\"C8\",\"type\":\"result\"}],\"derived\":[]}",
+ "usd": 0.017421
+}

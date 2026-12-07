@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-22",
+  "models": {
+    "Qwen/Qwen3.5-9B": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "tencent/UI-Mate-9B": "05dd5f2975195a5bb03d4363e8767f12158c8421",
+    "Qwen/Qwen3.8-27B": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+  },
+  "osworld_commit": "494ec49298d6ee84302a37ebb55cae841f916581",
+  "ui_mate_commit": "1cb9e1e44ce856e23b593992b02efbd489943fcb",
+  "task_set": "pilot_multi30.json",
+  "policy": "none",
+  "precision": "BF16",
+  "common_harness": "Tencent/UI-Mate instruction-only reference agent for all three models",
+  "sha256": {
+    "OSWorld/evaluation_examples/pilot_multi30.json": "f8eb51e4ec576d0559dc702057ab430e2325f8fe6c0619fa7d289f271f2abd59",
+    "research/vendor/agents/ui_mate_agent.py": "60e1f6924745333dcb0d363e7187d9045d04c06924a1150f02d334311fc38d77",
+    "research/vendor/agents/demo_workflow.py": "4939d179bc15035661819efa149c3e1a7a5075a2f2334478e3c53e49991fd0a4",
+    "research/scripts/osworld_baseline.py": "7d085d6ad64fae9dab9a650a6f8a46b3323bdd9c7b8e0ab4fa59494316062bfe",
+    "research/scripts/run_baseline_models.sh": "be84cceccb1572aa612e466cd46d2f8bee3f0e432308aae298f79210f4aa98a1"
+  },
+  "format_instruction": "Same concrete XML syntax example for every checkpoint; no task demonstrations"
+}

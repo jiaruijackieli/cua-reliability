@@ -1,0 +1,165 @@
+{
+ "task": "Order 3 boxes of A4 paper and 2 toner cartridges from the office supply site, apply coupon SAVE10, ship to the office address, keep the total under $150 and save the order confirmation as PDF.",
+ "constraints": [
+  {
+   "id": "C1",
+   "description": "Cart has exactly 3 paper boxes and 2 toner cartridges",
+   "weight": 3,
+   "check": "",
+   "required_for": [
+    "A8"
+   ]
+  },
+  {
+   "id": "C2",
+   "description": "Shipping address is the office",
+   "weight": 2,
+   "check": "",
+   "required_for": [
+    "A8"
+   ]
+  },
+  {
+   "id": "C3",
+   "description": "Coupon SAVE10 applied",
+   "weight": 1,
+   "check": "",
+   "required_for": [
+    "A8"
+   ]
+  },
+  {
+   "id": "C4",
+   "description": "Total < $150",
+   "weight": 3,
+   "check": "",
+   "required_for": [
+    "A8"
+   ]
+  },
+  {
+   "id": "C5",
+   "description": "Confirmation PDF saved",
+   "weight": 1,
+   "check": "",
+   "required_for": []
+  }
+ ],
+ "actions": [
+  {
+   "id": "A1",
+   "description": "Open the office supply site",
+   "kind": "navigate",
+   "requires": [],
+   "affects": [],
+   "verifies": null
+  },
+  {
+   "id": "A2",
+   "description": "Add 3 boxes of A4 paper to the cart",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C3",
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A3",
+   "description": "Add 2 toner cartridges to the cart",
+   "kind": "edit",
+   "requires": [
+    "A1"
+   ],
+   "affects": [
+    "C1",
+    "C3",
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A4",
+   "description": "Go to checkout",
+   "kind": "navigate",
+   "requires": [
+    "A2",
+    "A3"
+   ],
+   "affects": [
+    "C2",
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A5",
+   "description": "Apply coupon SAVE10",
+   "kind": "edit",
+   "requires": [
+    "A4"
+   ],
+   "affects": [
+    "C3",
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A6",
+   "description": "Enter the office shipping address",
+   "kind": "edit",
+   "requires": [
+    "A4"
+   ],
+   "affects": [
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A7",
+   "description": "Choose the shipping speed",
+   "kind": "edit",
+   "requires": [
+    "A4",
+    "A6"
+   ],
+   "affects": [
+    "C3",
+    "C4"
+   ],
+   "verifies": null
+  },
+  {
+   "id": "A8",
+   "description": "Place the order",
+   "kind": "commit",
+   "requires": [
+    "A5",
+    "A6",
+    "A7"
+   ],
+   "affects": [],
+   "verifies": null
+  },
+  {
+   "id": "A9",
+   "description": "Save the confirmation page as PDF",
+   "kind": "edit",
+   "requires": [
+    "A8"
+   ],
+   "affects": [
+    "C5"
+   ],
+   "verifies": null
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "seed": 20261111,
+  "benchmark": "HealthAdminBench v3",
+  "procedure": [
+    "Per task type (proportional to the 60/60/15 split): prior_auth 4 and appeals_denials 4 (one easy, one medium, one hard,",
+    "plus one more from the type's remaining tasks), dme 2 (two different difficulties). All v3 tasks are feasible."
+  ],
+  "tasks": [
+    "benchmark/v3/tasks/prior_auth/emr-easy-4.json",
+    "benchmark/v3/tasks/prior_auth/emr-medium-17.json",
+    "benchmark/v3/tasks/prior_auth/emr-hard-2.json",
+    "benchmark/v3/tasks/prior_auth/emr-easy-19.json",
+    "benchmark/v3/tasks/appeals_denials/denial-easy-4.json",
+    "benchmark/v3/tasks/appeals_denials/denial-medium-19.json",
+    "benchmark/v3/tasks/appeals_denials/denial-hard-8.json",
+    "benchmark/v3/tasks/appeals_denials/denial-easy-16.json",
+    "benchmark/v3/tasks/dme/fax-easy-1.json",
+    "benchmark/v3/tasks/dme/fax-hard-4.json"
+  ]
+}
