@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-09-20T17:13:35.845989+00:00",
+  "status": "Created before any full adaptive validation/stress run. This is a local technical audit record, not public preregistration.",
+  "config_sha256": {
+    "configs/adaptive_validation.json": "75f366d904237cc6079314b9bcc75279e4f70f6c6d47b859c501cae3baed6747",
+    "configs/adaptive_stress.json": "771a7a07ff050e04552c9b470c22797bcc10175cd9a8b4d8a995c38a58d04bdd"
+  },
+  "primary_comparisons": [
+    "acv_adaptive minus refresh_shortcircuit",
+    "acv_adaptive minus acv",
+    "acv_adaptive_two minus acv"
+  ],
+  "primary_metric": "objective_per_opportunity",
+  "secondary_metrics": [
+    "unsafe_per_opportunity",
+    "safe_completion",
+    "queries_per_opportunity"
+  ],
+  "analysis": "Equal scenario weighting within seed; 2000 paired seed-cluster percentile bootstrap replicates; no significance, noninferiority, or real-world safety claim."
+}

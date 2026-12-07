@@ -1,0 +1,106 @@
+{
+  "comment": "Hand-crafted context lifts: token -> {intent: multiplier}. A multiplier is the likelihood ratio P(token | intent) / P(token); omitted intents default to 1.0. These are shrinkage targets - real usage history recorded in history.json gradually overrides them.",
+  "lifts": {
+    "hour=morning": {
+      "write and send an email": 2.2,
+      "read the news": 2.5,
+      "plan a schedule or calendar": 2.2,
+      "join a video call or meeting": 1.6,
+      "play a video game": 0.5,
+      "watch a video or movie": 0.6
+    },
+    "hour=afternoon": {
+      "join a video call or meeting": 1.5,
+      "write a document, essay, or report": 1.4,
+      "work with a spreadsheet or data": 1.4,
+      "write or debug code": 1.3
+    },
+    "hour=evening": {
+      "watch a video or movie": 1.8,
+      "play a video game": 1.7,
+      "browse social media": 1.5,
+      "shop online": 1.4,
+      "video-chat with family or friends": 1.5,
+      "join a video call or meeting": 0.6
+    },
+    "hour=night": {
+      "watch a video or movie": 1.8,
+      "browse social media": 1.7,
+      "play a video game": 1.6,
+      "listen to music or a podcast": 1.4,
+      "join a video call or meeting": 0.3,
+      "print a document": 0.4,
+      "manage banking or finances": 0.5
+    },
+    "day=weekday": {
+      "join a video call or meeting": 1.4,
+      "write a document, essay, or report": 1.3,
+      "work with a spreadsheet or data": 1.3,
+      "write or debug code": 1.2,
+      "write and send an email": 1.2
+    },
+    "day=weekend": {
+      "play a video game": 1.7,
+      "watch a video or movie": 1.5,
+      "video-chat with family or friends": 1.5,
+      "shop online": 1.4,
+      "book travel or a reservation": 1.4,
+      "draw or make digital art": 1.3,
+      "join a video call or meeting": 0.5,
+      "work with a spreadsheet or data": 0.6
+    },
+    "apps:ide": {
+      "write or debug code": 5.0,
+      "install or update software": 1.6,
+      "take an online course or tutorial": 1.4,
+      "play a video game": 0.5,
+      "watch a video or movie": 0.6
+    },
+    "apps:terminal": {
+      "write or debug code": 3.0,
+      "install or update software": 2.0,
+      "change computer settings": 1.6,
+      "back up important data": 1.5,
+      "organize files and folders": 1.3
+    },
+    "apps:browser": {
+      "look up a fact or answer online": 1.3,
+      "browse social media": 1.2,
+      "shop online": 1.2,
+      "read the news": 1.2
+    },
+    "apps:mail": {
+      "write and send an email": 3.5,
+      "plan a schedule or calendar": 1.5
+    },
+    "apps:chat": {
+      "chat or instant-message someone": 3.0,
+      "video-chat with family or friends": 1.5
+    },
+    "apps:meeting": {
+      "join a video call or meeting": 5.0,
+      "video-chat with family or friends": 2.0
+    },
+    "apps:media": {
+      "listen to music or a podcast": 3.0,
+      "watch a video or movie": 1.6
+    },
+    "apps:office": {
+      "write a document, essay, or report": 2.5,
+      "make a presentation or slides": 2.5,
+      "work with a spreadsheet or data": 2.5,
+      "take notes": 1.8,
+      "print a document": 1.5
+    },
+    "apps:game": {
+      "play a video game": 6.0,
+      "watch a video or movie": 1.2
+    },
+    "apps:design": {
+      "edit a photo or image": 3.5,
+      "draw or make digital art": 3.5,
+      "edit or produce a video": 3.0,
+      "record audio or video content": 1.5
+    }
+  }
+}

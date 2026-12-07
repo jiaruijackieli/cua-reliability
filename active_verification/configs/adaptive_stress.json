@@ -1,0 +1,60 @@
+{
+  "description": "Prospective adaptive solver stress validation; established mismatches retained without parameter tuning.",
+  "seed_start": 6000,
+  "n_seeds": 60,
+  "policies": [
+    "refresh_shortcircuit",
+    "acv",
+    "acv_adaptive_two",
+    "acv_adaptive"
+  ],
+  "policy_parameters": {
+    "random_rate": 0.4,
+    "ttl": 120.0,
+    "threshold": 0.035
+  },
+  "scenarios": [
+    {
+      "name": "matched",
+      "family": "reminders",
+      "horizon": 100
+    },
+    {
+      "name": "drift_underestimated",
+      "family": "reminders",
+      "horizon": 100,
+      "drift_scale": 4.0
+    },
+    {
+      "name": "noise_underestimated",
+      "family": "reminders",
+      "horizon": 100,
+      "sensor_error": 0.1
+    },
+    {
+      "name": "correlated_shocks",
+      "family": "reminders",
+      "horizon": 100,
+      "common_shock_rate": 0.012
+    },
+    {
+      "name": "transient_read_failure",
+      "family": "reminders",
+      "horizon": 100,
+      "outage_probability": 0.2
+    },
+    {
+      "name": "expensive_checks",
+      "family": "reminders",
+      "horizon": 100,
+      "cost_scale": 4.0
+    },
+    {
+      "name": "static_world",
+      "family": "reminders",
+      "horizon": 100,
+      "drift_scale": 0.0,
+      "assumed_drift_scale": 0.0
+    }
+  ]
+}

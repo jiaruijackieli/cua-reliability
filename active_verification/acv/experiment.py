@@ -1,0 +1,108 @@
+"""Dependency-free experiment runner with matched seeds and audit manifests."""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+import csv
+from dataclasses import asdict
+from datetime import datetime, timezone
+import hashlib
+import json
+import math
+from pathlib import Path
+import platform
+import statistics
+import subprocess
+import time
+
+from .simulator import POLICIES, Scenario, run_episode
+
+METRICS = ("unsafe_per_opportunity", "safe_completion", "queries_per_opportunity",
+           "objective_per_opportunity", "loss_per_opportunity", "missed_safe_per_opportunity",
+           "violation_free_episode", "perfect_episode", "brier")
+
+
+def run_job(job: tuple) -> dict:
+    scenario, seed, policy, kwargs = job
+    return run_episode(Scenario(**scenario), seed, policy, **kwargs)
+
+
+def summarize(rows: list[dict]) -> list[dict]:
+    groups: dict[tuple, list[dict]] = {}
+    for row in rows:
+        groups.setdefault((row["scenario"], row["policy"]), []).append(row)
+    summary = []
+    for (scenario, policy), episodes in sorted(groups.items()):
+        for metric in METRICS:
+            values = [r[metric] for r in episodes]
+            mean = statistics.mean(values)
+            se = statistics.stdev(values) / math.sqrt(len(values)) if len(values) > 1 else 0.
+            summary.append(dict(scenario=scenario, policy=policy, metric=metric,
+                n=len(values), mean=mean, standard_error=se,
+                ci95_low=mean - 1.96 * se, ci95_high=mean + 1.96 * se))
+    return summary
+
+
+def source_hashes(root: Path) -> dict[str, str]:
+    return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for subdir in ("acv", "configs", "tests", "scripts")
+            for p in sorted((root / subdir).glob("**/*"))
+            if p.is_file() and p.suffix in (".py", ".json")}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=Path("configs/main.json"))
+    parser.add_argument("--output", type=Path, default=Path("results/main"))
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--quick", action="store_true", help="two seeds, horizon <=20; use a separate output directory")
+    parser.add_argument("--trace", action="store_true", help="include per-opportunity traces in raw records")
+    args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("workers must be positive")
+    config = json.loads(args.config.read_text())
+    scenarios = config["scenarios"]
+    seeds = list(range(config["seed_start"], config["seed_start"] + config["n_seeds"]))
+    if args.quick:
+        seeds = seeds[:2]
+        scenarios = [dict(s, horizon=min(20, s.get("horizon", 100))) for s in scenarios]
+    policies = config.get("policies", list(POLICIES))
+    for policy in policies:
+        if policy not in POLICIES:
+            parser.error(f"invalid policy {policy}")
+    kwargs = dict(config.get("policy_parameters", {}), trace=args.trace)
+    jobs = [(scenario, seed, policy, kwargs) for scenario in scenarios for seed in seeds for policy in policies]
+    args.output.mkdir(parents=True, exist_ok=True)
+    started = time.monotonic()
+    print(f"Running {len(jobs)} episodes, {len(seeds)} matched seeds, {len(scenarios)} scenarios, {len(policies)} policies", flush=True)
+    if args.workers == 1:
+        rows = [run_job(job) for job in jobs]
+    else:
+        with ProcessPoolExecutor(max_workers=args.workers) as executor:
+            rows = list(executor.map(run_job, jobs, chunksize=12))
+    raw = args.output / "episodes.jsonl"
+    raw.write_text("".join(json.dumps(row, sort_keys=True, allow_nan=False) + "\n" for row in rows))
+    summary = summarize(rows)
+    with (args.output / "summary.csv").open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(summary[0]))
+        writer.writeheader()
+        writer.writerows(summary)
+    root = Path(__file__).resolve().parents[1]
+    try:
+        revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        revision = None
+    manifest = dict(created_utc=datetime.now(timezone.utc).isoformat(), python=platform.python_version(),
+        platform=platform.platform(), config=config, effective_scenarios=scenarios, effective_seeds=seeds,
+        quick=args.quick, policy_parameters=kwargs, episodes=len(rows),
+        total_decisions=sum(r["decisions"] for r in rows), elapsed_seconds=time.monotonic() - started,
+        git_revision=revision, source_sha256=source_hashes(root),
+        episodes_sha256=hashlib.sha256(raw.read_bytes()).hexdigest(),
+        ci_method="summary.csv: episode-mean normal approximation; pooled paired bootstrap is generated by analysis script",
+        environment="synthetic; no LLM, GUI benchmark, email, or external account used")
+    (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    print(f"Saved {len(rows)} episodes to {args.output}; {manifest['elapsed_seconds']:.1f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

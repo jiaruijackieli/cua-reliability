@@ -1,0 +1,7 @@
+numpy>=1.26
+
+# Pilot layer (pilot.py) only — the base agent, engines, and experiments are
+# pure-stdlib and need nothing here.
+anthropic>=0.69
+pyautogui>=0.9.54
+pillow>=10.0

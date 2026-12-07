@@ -1,0 +1,13 @@
+{
+  "description": "Authored local execution-boundary schedules. Reliability repetitions do not estimate population frequencies; scheduler intent is fixed. All arms retain semantic deduplication and atomic outbox/contact insertion.",
+  "repetitions": 5,
+  "parallel_workers": 8,
+  "arms": ["unguarded", "read_then_act", "transactional"],
+  "cases": [
+    "eligible", "submitted_initial", "extension_initial", "historical_contact",
+    "missing_extension", "stale_submission", "stale_extension", "stale_contact",
+    "submission_after_guard", "extension_after_guard", "extension_after_commit",
+    "changed_request_ids", "lost_acknowledgement", "unresolved_acknowledgement",
+    "parallel_duplicate_commits", "contact_insert_failure", "restart_retry"
+  ]
+}

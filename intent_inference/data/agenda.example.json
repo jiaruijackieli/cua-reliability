@@ -1,0 +1,14 @@
+{
+  "comment": "Copy to agenda.json and edit. The agent reads calendar events and contacts from here (local only; AppleScript calendar access is permission-gated, so this file is the default source).",
+  "events": [
+    {
+      "title": "Project sync",
+      "start": "2026-08-12T15:00",
+      "attendees": ["Sam Chen <sam@example.com>", "Ana Ruiz <ana@example.com>"]
+    }
+  ],
+  "contacts": [
+    "Sam Chen <sam@example.com>",
+    "Ana Ruiz <ana@example.com>"
+  ]
+}

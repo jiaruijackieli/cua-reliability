@@ -1,0 +1,48 @@
+{
+  "description": "Predefined risk-cap and check-cost sensitivity, no outcome-based selection.",
+  "seed_start": 3000,
+  "n_seeds": 60,
+  "policies": [
+    "always_verify",
+    "refresh_shortcircuit",
+    "acv_one",
+    "acv"
+  ],
+  "scenarios": [
+    {
+      "name": "cap_002",
+      "horizon": 100,
+      "risk_limit": 0.02
+    },
+    {
+      "name": "cap_005",
+      "horizon": 100,
+      "risk_limit": 0.05
+    },
+    {
+      "name": "cap_010",
+      "horizon": 100,
+      "risk_limit": 0.1
+    },
+    {
+      "name": "cap_020",
+      "horizon": 100,
+      "risk_limit": 0.2
+    },
+    {
+      "name": "cap_none",
+      "horizon": 100,
+      "risk_limit": null
+    },
+    {
+      "name": "cost_025",
+      "horizon": 100,
+      "cost_scale": 0.25
+    },
+    {
+      "name": "cost_400",
+      "horizon": 100,
+      "cost_scale": 4.0
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "captured_utc": "2026-09-20T17:13:35.844787+00:00",
+  "reason": "Retain exact raw-output hashes before adding adaptive policy and validating model consistency.",
+  "episodes_sha256": {
+    "main": "4bbdea6c9e3665bad7f6b0ec427427f70fc33c806d18dbf9899c29b725c5d017",
+    "stress": "df261fd21844ed7b346a2dc2520aec4302cd975a23da699d5349a46fc32d8cc5",
+    "sensitivity": "82a456b2c5c973157d8f60cf0f002ccf8de3d29e91e17153e65ded5d68fd5bfe",
+    "depth_diagnostic": "1a66671b10618da7ba7e20a9a27ed49619ab9a34b25e42c96994143cb7dd59b7"
+  }
+}

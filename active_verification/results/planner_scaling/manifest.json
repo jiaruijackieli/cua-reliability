@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-09-20T17:17:51.794120+00:00",
+  "seed": 71003,
+  "python": "3.14.7",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "conditions": "Single process; three timings per case; no concurrent project experiment jobs.",
+  "cases": 60,
+  "methods": 4,
+  "timings_per_case_method": 3,
+  "raw_sha256": "a1112a274eb909080a2deafdf0d872e030f14979d8e0042631057db154fab2c9",
+  "source_sha256": {
+    "acv/core.py": "a05b4b59a2295670fdd9ec9af36fdfda92535296a35d03d2fc665110bd31d1c5",
+    "acv/adaptive.py": "e464a77c9793b3ecdb182f7dab0b0b3d341fc34583f3892b2cf3f2964e064918",
+    "scripts/benchmark_planners.py": "1d7dedbe6b585c709f2c0c2d14d93f2338812ddb81a98f75a4f6b48fee09b1ec"
+  },
+  "scope": "Exact single-opportunity modeled value; neither global policy optimality nor observed safety."
+}

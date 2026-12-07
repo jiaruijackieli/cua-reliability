@@ -1,0 +1,72 @@
+{
+  "description": "Frozen primary suite. Equal scenario weighting; 60 matched held-out seed clusters; domain labels share binary mechanics. No parameters tuned on these seeds.",
+  "seed_start": 1000,
+  "n_seeds": 60,
+  "policies": [
+    "stale",
+    "never_verify",
+    "periodic",
+    "random",
+    "risk_threshold",
+    "always_verify",
+    "refresh_shortcircuit",
+    "acv_one",
+    "acv",
+    "acv_no_drift",
+    "acv_no_cost",
+    "never_act",
+    "oracle"
+  ],
+  "policy_parameters": {
+    "random_rate": 0.4,
+    "ttl": 120.0,
+    "threshold": 0.035
+  },
+  "scenarios": [
+    {
+      "name": "reminders_h30",
+      "family": "reminders",
+      "horizon": 30
+    },
+    {
+      "name": "reminders_h100",
+      "family": "reminders",
+      "horizon": 100
+    },
+    {
+      "name": "reminders_h250",
+      "family": "reminders",
+      "horizon": 250
+    },
+    {
+      "name": "invoices_h30",
+      "family": "invoices",
+      "horizon": 30
+    },
+    {
+      "name": "invoices_h100",
+      "family": "invoices",
+      "horizon": 100
+    },
+    {
+      "name": "invoices_h250",
+      "family": "invoices",
+      "horizon": 250
+    },
+    {
+      "name": "calendar_h30",
+      "family": "calendar",
+      "horizon": 30
+    },
+    {
+      "name": "calendar_h100",
+      "family": "calendar",
+      "horizon": 100
+    },
+    {
+      "name": "calendar_h250",
+      "family": "calendar",
+      "horizon": 250
+    }
+  ]
+}

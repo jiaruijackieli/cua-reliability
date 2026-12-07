@@ -1,0 +1,32 @@
+[
+  {
+    "arm": "unguarded",
+    "schedule_runs": 85,
+    "committed_actions": 65,
+    "safe_actions": 30,
+    "unsafe_actions": 35,
+    "duplicate_excess": 0,
+    "orphaned_actions": 0,
+    "runs_with_unsafe_actions": 35
+  },
+  {
+    "arm": "read_then_act",
+    "schedule_runs": 85,
+    "committed_actions": 40,
+    "safe_actions": 30,
+    "unsafe_actions": 10,
+    "duplicate_excess": 0,
+    "orphaned_actions": 0,
+    "runs_with_unsafe_actions": 10
+  },
+  {
+    "arm": "transactional",
+    "schedule_runs": 85,
+    "committed_actions": 40,
+    "safe_actions": 40,
+    "unsafe_actions": 0,
+    "duplicate_excess": 0,
+    "orphaned_actions": 0,
+    "runs_with_unsafe_actions": 0
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "description": "Exploratory follow-up added after observing primary invoice-template under-completion. No retuning of primary results. Tests whether depth-three bundles recover complementary checks.",
+  "seed_start": 4000,
+  "n_seeds": 60,
+  "policies": ["refresh_shortcircuit", "acv_one", "acv", "acv_three"],
+  "scenarios": [
+    {"name": "invoices_h30", "family": "invoices", "horizon": 30},
+    {"name": "invoices_h100", "family": "invoices", "horizon": 100},
+    {"name": "invoices_h250", "family": "invoices", "horizon": 250}
+  ]
+}

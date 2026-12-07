@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acv"
+version = "0.1.0"
+description = "Active constraint verification for agent actions"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+report = ["matplotlib>=3.8,<4"]
+
+[project.scripts]
+acv-experiment = "acv.experiment:main"
+
+[tool.setuptools.packages.find]
+include = ["acv*"]

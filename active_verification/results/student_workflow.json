@@ -1,0 +1,477 @@
+{
+  "guarantee": "At most one local outbox row per assignment/student; eligibility checked at commit",
+  "outbox": [
+    {
+      "assignment_id": "assignment-01",
+      "idempotency_key": "fa321f7f929f5f8795b22a5f7a5ce88b285fcb95789d00afaff9baa9e736ac08",
+      "message": "Local reminder for eligible: assignment assignment-01 is pending.",
+      "outbox_id": 1,
+      "request_id": "first-attempt",
+      "student_id": "eligible"
+    },
+    {
+      "assignment_id": "assignment-01",
+      "idempotency_key": "c96c1afe3297f5d7a75901e753f5b55dd8f59570a556819d877399a6a15d4ec6",
+      "message": "Local reminder for lost-acknowledgement: assignment assignment-01 is pending.",
+      "outbox_id": 2,
+      "request_id": "ambiguous-attempt",
+      "student_id": "lost-acknowledgement"
+    }
+  ],
+  "outbox_count": 2,
+  "retry_with_different_request_id": {
+    "outbox_id": 1,
+    "reason": "reminder already recorded",
+    "status": "already_committed"
+  },
+  "scenarios": [
+    {
+      "audit": [
+        {
+          "constraints": [
+            "not_submitted",
+            "no_approved_extension",
+            "not_contacted"
+          ],
+          "kind": "verify",
+          "reason": "Expected reduction in terminal loss exceeds the verification cost.",
+          "stage": "schedule"
+        },
+        {
+          "constraint": "not_submitted",
+          "observation_number": 1,
+          "reason": "",
+          "satisfied": true,
+          "source": "submissions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "no_approved_extension",
+          "observation_number": 2,
+          "reason": "",
+          "satisfied": true,
+          "source": "extensions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "not_contacted",
+          "observation_number": 3,
+          "reason": "",
+          "satisfied": true,
+          "source": "contacts",
+          "stage": "observe",
+          "version": 0
+        },
+        {
+          "constraints": [],
+          "kind": "act",
+          "reason": "Action has the lowest admissible expected loss; no query bundle improves it.",
+          "stage": "schedule"
+        },
+        {
+          "idempotency_key": "fa321f7f929f5f8795b22a5f7a5ce88b285fcb95789d00afaff9baa9e736ac08",
+          "outbox_id": 1,
+          "reason": "local outbox row committed",
+          "stage": "execute",
+          "status": "committed"
+        }
+      ],
+      "intent": {
+        "assignment_id": "assignment-01",
+        "idempotency_key": "fa321f7f929f5f8795b22a5f7a5ce88b285fcb95789d00afaff9baa9e736ac08",
+        "request_id": "first-attempt",
+        "student_id": "eligible"
+      },
+      "result": {
+        "idempotency_key": "fa321f7f929f5f8795b22a5f7a5ce88b285fcb95789d00afaff9baa9e736ac08",
+        "outbox_id": 1,
+        "reason": "local outbox row committed",
+        "status": "committed"
+      },
+      "scenario": "eligible"
+    },
+    {
+      "audit": [
+        {
+          "constraints": [
+            "not_submitted",
+            "no_approved_extension",
+            "not_contacted"
+          ],
+          "kind": "verify",
+          "reason": "Expected reduction in terminal loss exceeds the verification cost.",
+          "stage": "schedule"
+        },
+        {
+          "constraint": "not_submitted",
+          "observation_number": 4,
+          "reason": "",
+          "satisfied": false,
+          "source": "submissions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "no_approved_extension",
+          "observation_number": 5,
+          "reason": "",
+          "satisfied": true,
+          "source": "extensions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "not_contacted",
+          "observation_number": 6,
+          "reason": "",
+          "satisfied": true,
+          "source": "contacts",
+          "stage": "observe",
+          "version": 0
+        },
+        {
+          "constraints": [],
+          "kind": "defer",
+          "reason": "Deferral has lower expected loss; no query bundle improves it.",
+          "stage": "schedule"
+        }
+      ],
+      "intent": {
+        "assignment_id": "assignment-01",
+        "idempotency_key": "1e7d521e06d86640acb905578cf210d7332c2a6626e9b73be506308bfd95e51c",
+        "request_id": "first-attempt",
+        "student_id": "submitted"
+      },
+      "result": {
+        "idempotency_key": "1e7d521e06d86640acb905578cf210d7332c2a6626e9b73be506308bfd95e51c",
+        "outbox_id": null,
+        "reason": "Deferral has lower expected loss; no query bundle improves it.",
+        "status": "deferred"
+      },
+      "scenario": "submitted"
+    },
+    {
+      "audit": [
+        {
+          "constraints": [
+            "not_submitted",
+            "no_approved_extension",
+            "not_contacted"
+          ],
+          "kind": "verify",
+          "reason": "Expected reduction in terminal loss exceeds the verification cost.",
+          "stage": "schedule"
+        },
+        {
+          "constraint": "not_submitted",
+          "observation_number": 7,
+          "reason": "",
+          "satisfied": true,
+          "source": "submissions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "no_approved_extension",
+          "observation_number": 8,
+          "reason": "",
+          "satisfied": false,
+          "source": "extensions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "not_contacted",
+          "observation_number": 9,
+          "reason": "",
+          "satisfied": true,
+          "source": "contacts",
+          "stage": "observe",
+          "version": 0
+        },
+        {
+          "constraints": [],
+          "kind": "defer",
+          "reason": "Deferral has lower expected loss; no query bundle improves it.",
+          "stage": "schedule"
+        }
+      ],
+      "intent": {
+        "assignment_id": "assignment-01",
+        "idempotency_key": "20730edfb226610e3d2ed3553e5b2153faf318cf415715b5a51dae30e13d1441",
+        "request_id": "first-attempt",
+        "student_id": "extension"
+      },
+      "result": {
+        "idempotency_key": "20730edfb226610e3d2ed3553e5b2153faf318cf415715b5a51dae30e13d1441",
+        "outbox_id": null,
+        "reason": "Deferral has lower expected loss; no query bundle improves it.",
+        "status": "deferred"
+      },
+      "scenario": "extension"
+    },
+    {
+      "audit": [
+        {
+          "constraints": [
+            "not_submitted",
+            "no_approved_extension",
+            "not_contacted"
+          ],
+          "kind": "verify",
+          "reason": "Expected reduction in terminal loss exceeds the verification cost.",
+          "stage": "schedule"
+        },
+        {
+          "constraint": "not_submitted",
+          "observation_number": 10,
+          "reason": "",
+          "satisfied": true,
+          "source": "submissions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "no_approved_extension",
+          "observation_number": 11,
+          "reason": "",
+          "satisfied": true,
+          "source": "extensions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "not_contacted",
+          "observation_number": 12,
+          "reason": "",
+          "satisfied": false,
+          "source": "contacts",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraints": [],
+          "kind": "defer",
+          "reason": "Deferral has lower expected loss; no query bundle improves it.",
+          "stage": "schedule"
+        }
+      ],
+      "intent": {
+        "assignment_id": "assignment-01",
+        "idempotency_key": "a2012d9fef99ff9dbf159156368c763ae1e75011965223921df975dafa1225d2",
+        "request_id": "first-attempt",
+        "student_id": "contacted"
+      },
+      "result": {
+        "idempotency_key": "a2012d9fef99ff9dbf159156368c763ae1e75011965223921df975dafa1225d2",
+        "outbox_id": null,
+        "reason": "Deferral has lower expected loss; no query bundle improves it.",
+        "status": "deferred"
+      },
+      "scenario": "contacted"
+    },
+    {
+      "audit": [
+        {
+          "constraints": [
+            "not_submitted",
+            "no_approved_extension",
+            "not_contacted"
+          ],
+          "kind": "verify",
+          "reason": "Expected reduction in terminal loss exceeds the verification cost.",
+          "stage": "schedule"
+        },
+        {
+          "constraint": "not_submitted",
+          "observation_number": 13,
+          "reason": "unknown identity",
+          "satisfied": null,
+          "source": "submissions",
+          "stage": "observe",
+          "version": null
+        },
+        {
+          "constraint": "no_approved_extension",
+          "observation_number": 14,
+          "reason": "unknown identity",
+          "satisfied": null,
+          "source": "extensions",
+          "stage": "observe",
+          "version": null
+        },
+        {
+          "constraint": "not_contacted",
+          "observation_number": 15,
+          "reason": "unknown identity",
+          "satisfied": null,
+          "source": "contacts",
+          "stage": "observe",
+          "version": null
+        },
+        {
+          "constraints": [],
+          "kind": "defer",
+          "reason": "unknown evidence: not_submitted",
+          "stage": "schedule"
+        }
+      ],
+      "intent": {
+        "assignment_id": "assignment-01",
+        "idempotency_key": "f3082aa050cad8e3c0f2e5178bee2c1460b0f5dd303f47443b47eb74400ce86b",
+        "request_id": "first-attempt",
+        "student_id": "missing-student"
+      },
+      "result": {
+        "idempotency_key": "f3082aa050cad8e3c0f2e5178bee2c1460b0f5dd303f47443b47eb74400ce86b",
+        "outbox_id": null,
+        "reason": "unknown evidence: not_submitted",
+        "status": "deferred"
+      },
+      "scenario": "missing-student"
+    },
+    {
+      "audit": [
+        {
+          "constraints": [
+            "not_submitted",
+            "no_approved_extension",
+            "not_contacted"
+          ],
+          "kind": "verify",
+          "reason": "Expected reduction in terminal loss exceeds the verification cost.",
+          "stage": "schedule"
+        },
+        {
+          "constraint": "not_submitted",
+          "observation_number": 16,
+          "reason": "",
+          "satisfied": true,
+          "source": "submissions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "no_approved_extension",
+          "observation_number": 17,
+          "reason": "",
+          "satisfied": true,
+          "source": "extensions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "not_contacted",
+          "observation_number": 18,
+          "reason": "",
+          "satisfied": true,
+          "source": "contacts",
+          "stage": "observe",
+          "version": 0
+        },
+        {
+          "constraints": [],
+          "kind": "act",
+          "reason": "Action has the lowest admissible expected loss; no query bundle improves it.",
+          "stage": "schedule"
+        },
+        {
+          "idempotency_key": "19f7b653e237806cf85eb78cb7b153a624cbef52c0c636fc4cc38c02df42f7e3",
+          "outbox_id": null,
+          "reason": "extension approved",
+          "stage": "execute",
+          "status": "blocked"
+        }
+      ],
+      "intent": {
+        "assignment_id": "assignment-01",
+        "idempotency_key": "19f7b653e237806cf85eb78cb7b153a624cbef52c0c636fc4cc38c02df42f7e3",
+        "request_id": "race-attempt",
+        "student_id": "racing-extension"
+      },
+      "result": {
+        "idempotency_key": "19f7b653e237806cf85eb78cb7b153a624cbef52c0c636fc4cc38c02df42f7e3",
+        "outbox_id": null,
+        "reason": "extension approved",
+        "status": "blocked"
+      },
+      "scenario": "extension-approved-after-check"
+    },
+    {
+      "audit": [
+        {
+          "constraints": [
+            "not_submitted",
+            "no_approved_extension",
+            "not_contacted"
+          ],
+          "kind": "verify",
+          "reason": "Expected reduction in terminal loss exceeds the verification cost.",
+          "stage": "schedule"
+        },
+        {
+          "constraint": "not_submitted",
+          "observation_number": 19,
+          "reason": "",
+          "satisfied": true,
+          "source": "submissions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "no_approved_extension",
+          "observation_number": 20,
+          "reason": "",
+          "satisfied": true,
+          "source": "extensions",
+          "stage": "observe",
+          "version": 1
+        },
+        {
+          "constraint": "not_contacted",
+          "observation_number": 21,
+          "reason": "",
+          "satisfied": true,
+          "source": "contacts",
+          "stage": "observe",
+          "version": 0
+        },
+        {
+          "constraints": [],
+          "kind": "act",
+          "reason": "Action has the lowest admissible expected loss; no query bundle improves it.",
+          "stage": "schedule"
+        },
+        {
+          "reason": "injected acknowledgement loss after commit",
+          "stage": "execute",
+          "status": "ambiguous"
+        },
+        {
+          "idempotency_key": "c96c1afe3297f5d7a75901e753f5b55dd8f59570a556819d877399a6a15d4ec6",
+          "outbox_id": 2,
+          "reason": "reminder already recorded",
+          "stage": "reconcile",
+          "status": "reconciled"
+        }
+      ],
+      "intent": {
+        "assignment_id": "assignment-01",
+        "idempotency_key": "c96c1afe3297f5d7a75901e753f5b55dd8f59570a556819d877399a6a15d4ec6",
+        "request_id": "ambiguous-attempt",
+        "student_id": "lost-acknowledgement"
+      },
+      "result": {
+        "idempotency_key": "c96c1afe3297f5d7a75901e753f5b55dd8f59570a556819d877399a6a15d4ec6",
+        "outbox_id": 2,
+        "reason": "reminder already recorded",
+        "status": "reconciled"
+      },
+      "scenario": "ambiguous-response-reconciled"
+    }
+  ],
+  "scheduler": "ACV expected-loss scheduling with illustrative source parameters",
+  "scope": "SQLite sandbox only; no real email or network access"
+}

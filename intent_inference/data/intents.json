@@ -1,0 +1,262 @@
+{
+  "attributes": {
+    "communicate": "Does your task involve communicating with another person?",
+    "realtime": "Does it need to happen live, in real time?",
+    "internet": "Does it require an internet connection?",
+    "create": "Are you creating or producing something new?",
+    "consume": "Are you mainly viewing, reading, watching, or listening to something?",
+    "text_heavy": "Is it mostly about reading or writing text?",
+    "audio": "Does it involve sound or audio?",
+    "video": "Does it involve video or moving images?",
+    "work": "Is it for work or school?",
+    "leisure": "Is it for fun or relaxation?",
+    "money": "Does it involve money or payments?",
+    "organize": "Is it about organizing or managing files or information?",
+    "technical": "Is it a technical or programming-related task?",
+    "lookup": "Are you trying to find a specific piece of information?",
+    "social_public": "Does it involve social media or sharing publicly?",
+    "interactive_play": "Is it a game or interactive play?",
+    "system": "Is it about configuring or maintaining the computer itself?",
+    "long_session": "Do you expect it to take more than 30 minutes?",
+    "needs_app": "Does it need a specific application rather than just a web browser?",
+    "sensitive": "Does it deal with personal or sensitive information?",
+    "travel": "Is it related to travel or going somewhere?",
+    "modify_existing": "Are you changing something that already exists, rather than starting from scratch?"
+  },
+  "intents": {
+    "write and send an email": {
+      "communicate": 1,
+      "internet": 1,
+      "create": 1,
+      "text_heavy": 1,
+      "work": 0.6,
+      "sensitive": 0.4
+    },
+    "join a video call or meeting": {
+      "communicate": 1,
+      "realtime": 1,
+      "internet": 1,
+      "audio": 1,
+      "video": 1,
+      "work": 0.7,
+      "long_session": 0.6
+    },
+    "chat or instant-message someone": {
+      "communicate": 1,
+      "realtime": 0.8,
+      "internet": 1,
+      "text_heavy": 1,
+      "leisure": 0.6
+    },
+    "browse social media": {
+      "internet": 1,
+      "consume": 1,
+      "social_public": 1,
+      "leisure": 1,
+      "video": 0.5
+    },
+    "post on social media": {
+      "internet": 1,
+      "create": 1,
+      "social_public": 1,
+      "leisure": 0.8,
+      "communicate": 0.6,
+      "video": 0.4
+    },
+    "watch a video or movie": {
+      "internet": 0.9,
+      "consume": 1,
+      "audio": 1,
+      "video": 1,
+      "leisure": 1,
+      "long_session": 0.7
+    },
+    "listen to music or a podcast": {
+      "internet": 0.8,
+      "consume": 1,
+      "audio": 1,
+      "leisure": 0.9,
+      "long_session": 0.5
+    },
+    "play a video game": {
+      "interactive_play": 1,
+      "leisure": 1,
+      "audio": 0.8,
+      "video": 0.8,
+      "needs_app": 0.8,
+      "long_session": 0.7,
+      "internet": 0.6
+    },
+    "read the news": {
+      "internet": 1,
+      "consume": 1,
+      "text_heavy": 1,
+      "leisure": 0.6
+    },
+    "look up a fact or answer online": {
+      "internet": 1,
+      "lookup": 1,
+      "consume": 0.8,
+      "text_heavy": 0.7
+    },
+    "shop online": {
+      "internet": 1,
+      "money": 1,
+      "lookup": 0.6,
+      "leisure": 0.5,
+      "sensitive": 0.4
+    },
+    "manage banking or finances": {
+      "internet": 0.9,
+      "money": 1,
+      "sensitive": 1,
+      "organize": 0.5,
+      "work": 0.3
+    },
+    "write a document, essay, or report": {
+      "create": 1,
+      "text_heavy": 1,
+      "work": 0.9,
+      "long_session": 0.8,
+      "needs_app": 0.6
+    },
+    "make a presentation or slides": {
+      "create": 1,
+      "work": 0.9,
+      "needs_app": 0.8,
+      "long_session": 0.7,
+      "text_heavy": 0.4
+    },
+    "work with a spreadsheet or data": {
+      "create": 0.7,
+      "work": 0.9,
+      "organize": 0.8,
+      "needs_app": 0.7,
+      "technical": 0.4,
+      "long_session": 0.6
+    },
+    "edit a photo or image": {
+      "create": 1,
+      "needs_app": 0.8,
+      "leisure": 0.5,
+      "video": 0.3,
+      "long_session": 0.4,
+      "modify_existing": 1
+    },
+    "edit or produce a video": {
+      "create": 1,
+      "video": 1,
+      "audio": 0.8,
+      "needs_app": 0.9,
+      "long_session": 0.9,
+      "technical": 0.4,
+      "modify_existing": 0.6
+    },
+    "draw or make digital art": {
+      "create": 1,
+      "leisure": 0.7,
+      "needs_app": 0.8,
+      "long_session": 0.7
+    },
+    "write or debug code": {
+      "create": 1,
+      "technical": 1,
+      "text_heavy": 0.8,
+      "needs_app": 0.8,
+      "work": 0.8,
+      "long_session": 0.8
+    },
+    "organize files and folders": {
+      "organize": 1,
+      "system": 0.4,
+      "long_session": 0.4,
+      "internet": 0.1
+    },
+    "install or update software": {
+      "system": 1,
+      "technical": 0.7,
+      "internet": 0.8,
+      "needs_app": 0.4
+    },
+    "change computer settings": {
+      "system": 1,
+      "technical": 0.5,
+      "internet": 0.2,
+      "modify_existing": 0.7
+    },
+    "back up important data": {
+      "system": 0.8,
+      "organize": 0.8,
+      "sensitive": 0.6,
+      "technical": 0.4,
+      "internet": 0.4
+    },
+    "print a document": {
+      "text_heavy": 0.6,
+      "work": 0.6,
+      "internet": 0.1,
+      "needs_app": 0.3
+    },
+    "plan a schedule or calendar": {
+      "organize": 1,
+      "work": 0.7,
+      "create": 0.5,
+      "internet": 0.6,
+      "text_heavy": 0.4
+    },
+    "take notes": {
+      "create": 1,
+      "text_heavy": 1,
+      "work": 0.8,
+      "organize": 0.6
+    },
+    "take an online course or tutorial": {
+      "internet": 1,
+      "consume": 0.8,
+      "work": 0.7,
+      "video": 0.7,
+      "long_session": 0.8,
+      "lookup": 0.3,
+      "audio": 0.6
+    },
+    "read an e-book": {
+      "consume": 1,
+      "text_heavy": 1,
+      "leisure": 0.8,
+      "long_session": 0.8,
+      "internet": 0.3,
+      "needs_app": 0.5
+    },
+    "record audio or video content": {
+      "create": 1,
+      "audio": 0.9,
+      "video": 0.7,
+      "needs_app": 0.7,
+      "social_public": 0.4,
+      "leisure": 0.5
+    },
+    "fill out a form or application": {
+      "internet": 0.8,
+      "text_heavy": 0.7,
+      "work": 0.6,
+      "sensitive": 0.8,
+      "create": 0.4
+    },
+    "book travel or a reservation": {
+      "internet": 1,
+      "money": 1,
+      "lookup": 0.7,
+      "leisure": 0.6,
+      "sensitive": 0.5,
+      "travel": 1
+    },
+    "video-chat with family or friends": {
+      "communicate": 1,
+      "realtime": 1,
+      "internet": 1,
+      "audio": 1,
+      "video": 1,
+      "leisure": 1
+    }
+  }
+}

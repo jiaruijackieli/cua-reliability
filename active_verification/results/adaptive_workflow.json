@@ -1,0 +1,135 @@
+{
+  "scope": "Synthetic records in real local SQLite; no email sent.",
+  "planner": "adaptive",
+  "runs": [
+    {
+      "intent": {
+        "assignment_id": "example-assignment",
+        "student_id": "eligible",
+        "request_id": "example-request",
+        "idempotency_key": "6a0d5c72e7b10c5282dcd79357d02ee3c51596560e1ecce2fd8200b9cfcd9fcf"
+      },
+      "result": {
+        "status": "committed",
+        "reason": "local outbox row committed",
+        "idempotency_key": "6a0d5c72e7b10c5282dcd79357d02ee3c51596560e1ecce2fd8200b9cfcd9fcf",
+        "outbox_id": 1
+      },
+      "audit": [
+        {
+          "stage": "schedule",
+          "kind": "verify",
+          "constraints": [
+            "not_submitted"
+          ],
+          "reason": "Adaptive verification lowers modeled loss; replan after this read."
+        },
+        {
+          "stage": "observe",
+          "constraint": "not_submitted",
+          "satisfied": true,
+          "source": "submissions",
+          "version": 1,
+          "observation_number": 1,
+          "reason": ""
+        },
+        {
+          "stage": "schedule",
+          "kind": "verify",
+          "constraints": [
+            "no_approved_extension"
+          ],
+          "reason": "Adaptive verification lowers modeled loss; replan after this read."
+        },
+        {
+          "stage": "observe",
+          "constraint": "no_approved_extension",
+          "satisfied": true,
+          "source": "extensions",
+          "version": 1,
+          "observation_number": 2,
+          "reason": ""
+        },
+        {
+          "stage": "schedule",
+          "kind": "verify",
+          "constraints": [
+            "not_contacted"
+          ],
+          "reason": "Adaptive verification lowers modeled loss; replan after this read."
+        },
+        {
+          "stage": "observe",
+          "constraint": "not_contacted",
+          "satisfied": true,
+          "source": "contacts",
+          "version": 0,
+          "observation_number": 3,
+          "reason": ""
+        },
+        {
+          "stage": "schedule",
+          "kind": "act",
+          "constraints": [],
+          "reason": "No adaptive verification tree improves the admissible terminal decision."
+        },
+        {
+          "stage": "execute",
+          "status": "committed",
+          "reason": "local outbox row committed",
+          "idempotency_key": "6a0d5c72e7b10c5282dcd79357d02ee3c51596560e1ecce2fd8200b9cfcd9fcf",
+          "outbox_id": 1
+        }
+      ]
+    },
+    {
+      "intent": {
+        "assignment_id": "example-assignment",
+        "student_id": "already-submitted",
+        "request_id": "example-request",
+        "idempotency_key": "ccb0249b736129da280c27376f213020a31df32ff1093b59299a1e812a8a2590"
+      },
+      "result": {
+        "status": "deferred",
+        "reason": "No adaptive verification tree improves the admissible terminal decision.",
+        "idempotency_key": "ccb0249b736129da280c27376f213020a31df32ff1093b59299a1e812a8a2590",
+        "outbox_id": null
+      },
+      "audit": [
+        {
+          "stage": "schedule",
+          "kind": "verify",
+          "constraints": [
+            "not_submitted"
+          ],
+          "reason": "Adaptive verification lowers modeled loss; replan after this read."
+        },
+        {
+          "stage": "observe",
+          "constraint": "not_submitted",
+          "satisfied": false,
+          "source": "submissions",
+          "version": 1,
+          "observation_number": 4,
+          "reason": ""
+        },
+        {
+          "stage": "schedule",
+          "kind": "defer",
+          "constraints": [],
+          "reason": "No adaptive verification tree improves the admissible terminal decision."
+        }
+      ]
+    }
+  ],
+  "outbox": [
+    {
+      "outbox_id": 1,
+      "idempotency_key": "6a0d5c72e7b10c5282dcd79357d02ee3c51596560e1ecce2fd8200b9cfcd9fcf",
+      "assignment_id": "example-assignment",
+      "student_id": "eligible",
+      "request_id": "example-request",
+      "message": "Local reminder for eligible: assignment example-assignment is pending."
+    }
+  ]
+}
